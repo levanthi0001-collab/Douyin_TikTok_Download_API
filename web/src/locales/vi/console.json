@@ -261,7 +261,68 @@
     "byEndpoint": "Tỷ lệ thành công theo endpoint",
     "byEndpointHint": "Tối đa sáu endpoint bận nhất trong khoảng thời gian này. Chọn một endpoint ở trên để xem riêng.",
     "transcriptions": "Chuyển giọng nói thành văn bản",
-    "transcriptionsHint": "video đã lưu được chuyển thành văn bản"
+    "transcriptionsHint": "video đã lưu được chuyển thành văn bản",
+    "tab": {
+      "dashboard": "Bảng số liệu",
+      "guide": "Hướng dẫn"
+    }
+  },
+  "guide": {
+    "description": "Mỗi phần của bảng điều khiển dùng để làm gì, và nên bắt đầu từ đâu.",
+    "open": "Mở",
+    "openPage": "Mở {page}",
+    "quickstart": {
+      "title": "Bắt đầu nhanh",
+      "description": "Năm bước đưa một bản cài mới từ lần đăng nhập đầu tiên đến dữ liệu dùng được."
+    },
+    "step": {
+      "diagnose": {
+        "title": "Kiểm tra hệ thống",
+        "body": "Chạy tự kiểm tra: thành phần, mạng, danh tính, chữ ký và một request thật."
+      },
+      "identities": {
+        "title": "Bảo đảm có danh tính",
+        "body": "Mọi request đều đi ra dưới một danh tính. Tạo danh tính khách cho Douyin và TikTok, hoặc nhập danh tính đã đăng nhập."
+      },
+      "parse": {
+        "title": "Phân tích link và tải về",
+        "body": "Dán link hoặc đoạn chia sẻ Douyin/TikTok, xem bài đăng và lưu media không watermark."
+      },
+      "library": {
+        "title": "Tìm lại trong kho lưu trữ",
+        "body": "Mọi thứ đã phân tích đều được lưu ở đây: tìm kiếm, xuất file và gom thành bộ sưu tập."
+      },
+      "playground": {
+        "title": "Thử các API còn lại",
+        "body": "Gọi bất kỳ endpoint nào (tác giả, bình luận, âm thanh, hashtag, phòng live, xu hướng) và sao chép request thành code."
+      }
+    },
+    "catalogue": {
+      "title": "Tất cả các trang",
+      "description": "Đúng các trang và nhóm như menu bên trái, kèm công dụng của từng trang."
+    },
+    "feature": {
+      "identities": "Kho cookie mà request dùng để đi ra: tạo, nhập, kiểm tra và ngừng sử dụng.",
+      "proxies": "Các địa chỉ lối ra gắn với danh tính: thêm, kiểm tra và nhập hàng loạt.",
+      "scheduler": "Cách kho danh tính được xoay vòng và giới hạn tốc độ, danh tính nào phục vụ endpoint nào.",
+      "library": "Mọi thứ hệ thống đã lưu: tìm kiếm, xuất file, kiểm tra lại và bộ sưu tập.",
+      "downloads": "Phân tích link và lưu media về ổ đĩa của bạn, từng bài hoặc theo tác giả.",
+      "transcriptions": "Chuyển video đã tải thành văn bản, ngoại tuyến, ngay trên máy này.",
+      "watchlist": "Tác giả và bài đăng được thu thập lại theo lịch, để số liệu và bài mới luôn cập nhật.",
+      "playground": "Gọi bất kỳ endpoint nào qua biểu mẫu, xem phản hồi, chữ ký và request gửi lên nền tảng.",
+      "tools": "Công cụ nhỏ: ký và giải mã URL, nhận diện link, tạo một danh tính dùng một lần.",
+      "apiDocs": "Tài liệu REST đầy đủ, có thể thử gọi ngay trên hệ thống này.",
+      "mcp": "Kết nối AI agent với hệ thống này qua MCP.",
+      "apiKeys": "API key để gọi API từ script và dịch vụ khác, mỗi key có phạm vi quyền riêng.",
+      "endpointAccess": "Những endpoint nào trả lời mà không cần key.",
+      "users": "Tài khoản bảng điều khiển và vai trò của chúng.",
+      "logs": "Mọi request hệ thống đã xử lý, và log kiểm toán các thao tác quản trị.",
+      "system": "Thành phần, phiên bản, dung lượng lưu trữ và trạng thái cập nhật trong một trang.",
+      "diagnose": "Tự kiểm tra 6 bước, chỉ ra lỗi ở đâu và cần làm gì.",
+      "backup": "Tạo và khôi phục bản Backup của database.",
+      "notifications": "Kênh cảnh báo cho các sự kiện về kho danh tính, ngắt mạch và tình trạng.",
+      "settings": "Cài đặt khi chạy, chỉnh trực tiếp không cần khởi động lại."
+    }
   },
   "identity": {
     "column": {

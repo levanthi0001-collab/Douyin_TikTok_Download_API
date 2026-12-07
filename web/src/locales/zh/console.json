@@ -261,7 +261,68 @@
     "byEndpoint": "各接口成功率",
     "byEndpointHint": "本时间范围内请求量最高的接口，最多六条。在上方选择单个接口可单独查看。",
     "transcriptions": "转写",
-    "transcriptionsHint": "已存储视频转成的文字"
+    "transcriptionsHint": "已存储视频转成的文字",
+    "tab": {
+      "dashboard": "仪表盘",
+      "guide": "使用指南"
+    }
+  },
+  "guide": {
+    "description": "控制台各部分的用途，以及从哪里开始。",
+    "open": "打开",
+    "openPage": "打开{page}",
+    "quickstart": {
+      "title": "快速上手",
+      "description": "五个步骤，让新实例从首次登录到产出有用的数据。"
+    },
+    "step": {
+      "diagnose": {
+        "title": "检查实例",
+        "body": "运行自检：组件、网络、身份、签名，以及一次真实请求。"
+      },
+      "identities": {
+        "title": "确认有可用身份",
+        "body": "每个请求都以某个身份发出。为抖音和 TikTok 生成访客身份，或导入已登录的身份。"
+      },
+      "parse": {
+        "title": "解析链接并下载",
+        "body": "粘贴抖音或 TikTok 链接或分享文本，查看作品，并保存无水印媒体。"
+      },
+      "library": {
+        "title": "在内容库中找回",
+        "body": "解析过的内容都会归档在这里，可搜索、导出并整理成合集。"
+      },
+      "playground": {
+        "title": "试用其余 API",
+        "body": "调用任意接口：作者、评论、音乐、话题、直播间、热榜，并把请求复制为代码。"
+      }
+    },
+    "catalogue": {
+      "title": "全部页面",
+      "description": "与侧边栏相同的页面和分组，并说明每个页面的用途。"
+    },
+    "feature": {
+      "identities": "请求所用的 Cookie 身份池：生成、导入、测试和退役。",
+      "proxies": "身份绑定的出口地址：添加、测试和批量导入。",
+      "scheduler": "身份池如何轮换与限速，以及哪个身份服务哪个接口。",
+      "library": "本实例归档的全部内容：搜索、导出、复查和合集。",
+      "downloads": "解析链接，把作品媒体保存到自己的磁盘，可单个或按作者批量。",
+      "transcriptions": "在本机离线把已下载的视频转成文字。",
+      "watchlist": "定时重新采集作者和作品，让数据和新作品保持最新。",
+      "playground": "用表单调用任意接口，查看响应、签名和上游请求。",
+      "tools": "基础工具：签名与解码 URL、识别链接、生成一次性身份。",
+      "apiDocs": "完整的 REST 参考，可直接对本实例试调用。",
+      "mcp": "通过 MCP 把 AI 智能体连接到本实例。",
+      "apiKeys": "供脚本和其他服务调用 API 的密钥，各自带有权限范围。",
+      "endpointAccess": "哪些接口无需密钥即可访问。",
+      "users": "控制台账号及其角色。",
+      "logs": "本实例处理过的每个请求，以及管理操作的审计记录。",
+      "system": "组件、版本、存储和更新状态一览。",
+      "diagnose": "六步自检，指出问题所在以及该怎么做。",
+      "backup": "创建和恢复数据库备份归档。",
+      "notifications": "身份池、熔断和健康事件的告警渠道。",
+      "settings": "运行时设置，在线修改无需重启。"
+    }
   },
   "identity": {
     "column": {

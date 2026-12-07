@@ -261,7 +261,68 @@
     "byEndpoint": "Success rate by endpoint",
     "byEndpointHint": "The busiest endpoints in this window, up to six. Pick one above to see it on its own.",
     "transcriptions": "Transcriptions",
-    "transcriptionsHint": "stored videos turned into text"
+    "transcriptionsHint": "stored videos turned into text",
+    "tab": {
+      "dashboard": "Dashboard",
+      "guide": "Guide"
+    }
+  },
+  "guide": {
+    "description": "What each part of the console is for, and where to start.",
+    "open": "Open",
+    "openPage": "Open {page}",
+    "quickstart": {
+      "title": "Quick start",
+      "description": "Five steps that take a new instance from first login to useful data."
+    },
+    "step": {
+      "diagnose": {
+        "title": "Check the instance",
+        "body": "Run the self-check: components, network, identities, signing and one real request."
+      },
+      "identities": {
+        "title": "Make sure there are identities",
+        "body": "Every request goes out as an identity. Mint guest identities for Douyin and TikTok, or import a logged-in one."
+      },
+      "parse": {
+        "title": "Parse a link and download it",
+        "body": "Paste a Douyin or TikTok link or share text, read the post, and keep its media without a watermark."
+      },
+      "library": {
+        "title": "Find it again in the library",
+        "body": "Everything parsed is archived here, searchable, exportable and grouped into collections."
+      },
+      "playground": {
+        "title": "Try the rest of the API",
+        "body": "Call any endpoint (authors, comments, sounds, hashtags, live rooms, trending) and copy the request as code."
+      }
+    },
+    "catalogue": {
+      "title": "Every page",
+      "description": "The same pages as the sidebar, grouped the same way, with what each one is for."
+    },
+    "feature": {
+      "identities": "The pool of cookies requests go out as: mint, import, test and retire them.",
+      "proxies": "Exit addresses identities are bound to: add, test and bulk-import them.",
+      "scheduler": "How the pool is rotated and paced, and which identity serves which endpoint.",
+      "library": "Everything this instance has archived: search, export, re-check and collections.",
+      "downloads": "Parse links and store media on your own disk, one post at a time or by author.",
+      "transcriptions": "Turn a downloaded video into text, offline, on this machine.",
+      "watchlist": "Authors and posts collected again on a timer, so counters and new posts stay current.",
+      "playground": "Call any endpoint from a form and read the response, the signature and the upstream request.",
+      "tools": "Building blocks: sign and decode a URL, identify links, mint a one-off identity.",
+      "apiDocs": "The full REST reference, with Try it out against this instance.",
+      "mcp": "Connect an AI agent to this instance over MCP.",
+      "apiKeys": "Keys for calling the API from scripts and other services, each with its own scopes.",
+      "endpointAccess": "Which endpoints answer without a key.",
+      "users": "Console accounts and their roles.",
+      "logs": "Every request this instance served, and the audit trail of admin actions.",
+      "system": "Components, versions, storage and update status at a glance.",
+      "diagnose": "The six-step self-check that says what is wrong and what to do about it.",
+      "backup": "Create and restore backup archives of the database.",
+      "notifications": "Alert channels for pool, circuit and health events.",
+      "settings": "Runtime settings, edited live without a restart."
+    }
   },
   "identity": {
     "column": {

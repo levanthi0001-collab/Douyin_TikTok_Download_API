@@ -1,6 +1,6 @@
 import { useMemo, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, useLocation } from 'wouter'
+import { Link, useLocation, useSearchParams } from 'wouter'
 
 import {
   AlertIcon,
@@ -12,6 +12,7 @@ import {
   ErrorState,
   GaugeIcon,
   MetricTile,
+  OverviewGuide,
   PageHeader,
   Select,
   StatusBadge,
@@ -180,7 +181,60 @@ function diskTone(storage: StorageTotals | undefined): 'warning' | 'danger' | un
   return undefined
 }
 
+type OverviewTab = 'dashboard' | 'guide'
+
+/**
+ * Overview has two tabs: the live dashboard (the default, unchanged) and a
+ * static guide for someone new to the console. The tab lives in `?tab=` like
+ * the Logs page's, so a link can open the guide directly. The dashboard is only
+ * mounted on its own tab, so the guide does not poll anything.
+ */
 export default function Overview() {
+  const { t } = useTranslation(['console', 'common'])
+  const [searchParams, setSearchParams] = useSearchParams()
+  const tab: OverviewTab = searchParams.get('tab') === 'guide' ? 'guide' : 'dashboard'
+
+  const tabs = (
+    <div className="u-row u-row-wrap" role="tablist" aria-label={t('console:page.overview.title')}>
+      {(['dashboard', 'guide'] as const).map((id) => (
+        <Button
+          key={id}
+          role="tab"
+          id={`overview-tab-${id}`}
+          aria-selected={tab === id}
+          aria-controls={`overview-panel-${id}`}
+          variant={tab === id ? 'secondary' : 'ghost'}
+          onClick={() => {
+            const next = new URLSearchParams(searchParams)
+            if (id === 'dashboard') next.delete('tab')
+            else next.set('tab', id)
+            setSearchParams(next, { replace: true })
+          }}
+        >
+          {t(`console:overview.tab.${id}`)}
+        </Button>
+      ))}
+    </div>
+  )
+
+  if (tab === 'guide') {
+    return (
+      <div className="u-page">
+        <PageHeader
+          title={t('console:page.overview.title')}
+          description={t('console:guide.description')}
+        />
+        {tabs}
+        <div id="overview-panel-guide" role="tabpanel" aria-labelledby="overview-tab-guide">
+          <OverviewGuide />
+        </div>
+      </div>
+    )
+  }
+  return <OverviewDashboard tabs={tabs} />
+}
+
+function OverviewDashboard({ tabs }: { tabs: ReactNode }) {
   const { t } = useTranslation(['console', 'common'])
   const format = useFormatters()
   const [, navigate] = useLocation()
@@ -470,6 +524,8 @@ export default function Overview() {
           </>
         }
       />
+
+      {tabs}
 
       {fresh ? (
         <Card>

@@ -235,6 +235,30 @@ for (const file of sources(src)) {
   }
 }
 
+// 7: every page in the navigation is described on the Overview > Guide tab.
+// The guide's catalogue is built from NAV_ITEMS, so a page added to the
+// sidebar appears there automatically - and would render a bare key without
+// this.
+{
+  const navTs = resolve(here, '..', 'src', 'lib', 'nav.ts')
+  const block = readFileSync(navTs, 'utf8').match(/export const NAV_ITEMS[^=]*=\s*\[([\s\S]*?)\n\]/)
+  if (!block) {
+    problems.push('could not find NAV_ITEMS in src/lib/nav.ts')
+  } else {
+    const keys = [...block[1].matchAll(/labelKey:\s*'nav\.([A-Za-z]+)'/g)]
+      .map((match) => match[1])
+      .filter((key) => key !== 'overview')
+    for (const language of LANGUAGES) {
+      const catalog = catalogs.get(`${language}:console`)
+      for (const key of keys) {
+        if (!catalog.has(`guide.feature.${key}`)) {
+          problems.push(`${language}/console.json is missing guide.feature.${key}`)
+        }
+      }
+    }
+  }
+}
+
 if (problems.length > 0) {
   console.error('i18n check failed:')
   for (const problem of problems) console.error(`  - ${problem}`)

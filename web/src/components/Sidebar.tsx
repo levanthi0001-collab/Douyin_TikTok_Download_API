@@ -36,7 +36,7 @@ import { Logo } from './Logo'
 import { Sponsor } from './Sponsor'
 import styles from './shell.module.css'
 
-const NAV_ICONS: Record<NavIconName, (props: IconProps) => ReactElement> = {
+export const NAV_ICONS: Record<NavIconName, (props: IconProps) => ReactElement> = {
   gauge: GaugeIcon,
   idCard: IdCardIcon,
   globe: GlobeIcon,
