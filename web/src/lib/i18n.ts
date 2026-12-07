@@ -21,6 +21,10 @@ import zhCommon from '@/locales/zh/common.json'
 import zhConsole from '@/locales/zh/console.json'
 import zhErrors from '@/locales/zh/errors.json'
 import zhSetup from '@/locales/zh/setup.json'
+import viCommon from '@/locales/vi/common.json'
+import viConsole from '@/locales/vi/console.json'
+import viErrors from '@/locales/vi/errors.json'
+import viSetup from '@/locales/vi/setup.json'
 
 import { currentLanguage, DEFAULT_LANGUAGE, LANGUAGES, subscribeLanguage } from './language'
 import { SPACING_POST_PROCESSOR } from './spacing'
@@ -31,6 +35,7 @@ export type Namespace = (typeof NAMESPACES)[number]
 const resources = {
   en: { common: enCommon, console: enConsole, errors: enErrors, setup: enSetup },
   zh: { common: zhCommon, console: zhConsole, errors: zhErrors, setup: zhSetup },
+  vi: { common: viCommon, console: viConsole, errors: viErrors, setup: viSetup },
 } as const
 
 let initialized = false

@@ -14,7 +14,7 @@ import {
 } from '@/components'
 import { useApiQuery } from '@/hooks'
 import { paths } from '@/lib/endpoints'
-import { currentLanguage } from '@/lib/language'
+import { currentLanguage, isLanguage } from '@/lib/language'
 
 /**
  * Embedded API reference.
@@ -275,7 +275,7 @@ body { background: var(--bg-base); color: var(--text); font-family: var(--font-s
 
 export default function ApiDocs() {
   const { t, i18n } = useTranslation(['console', 'common'])
-  const language = i18n.language.startsWith('zh') ? 'zh' : currentLanguage()
+  const language = isLanguage(i18n.language) ? i18n.language : currentLanguage()
 
   const container = useRef<HTMLDivElement | null>(null)
   const [assets, setAssets] = useState<'loading' | 'ready' | 'failed'>('loading')

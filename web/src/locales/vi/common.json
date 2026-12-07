@@ -1,0 +1,220 @@
+{
+  "app": {
+    "name": "DTK",
+    "console": "Bảng điều khiển",
+    "tagline": "API dữ liệu Douyin và TikTok tự lưu trữ",
+    "documentTitle": "{page} · Bảng điều khiển DTK"
+  },
+  "action": {
+    "save": "Lưu",
+    "cancel": "Huỷ",
+    "close": "Đóng",
+    "confirm": "Xác nhận",
+    "delete": "Xoá",
+    "edit": "Sửa",
+    "create": "Tạo",
+    "add": "Thêm",
+    "remove": "Gỡ bỏ",
+    "retry": "Thử lại",
+    "refresh": "Làm mới",
+    "copy": "Sao chép",
+    "copied": "Đã sao chép",
+    "copyFailed": "Sao chép thất bại",
+    "export": "Xuất",
+    "import": "Nhập",
+    "test": "Kiểm tra",
+    "search": "Tìm kiếm",
+    "filter": "Lọc",
+    "clear": "Xoá",
+    "apply": "Áp dụng",
+    "reset": "Đặt lại",
+    "back": "Quay lại",
+    "next": "Tiếp",
+    "previous": "Trước",
+    "submit": "Gửi",
+    "view": "Xem",
+    "details": "Chi tiết",
+    "expand": "Mở rộng",
+    "collapse": "Thu gọn",
+    "selectAll": "Chọn tất cả",
+    "deselectAll": "Bỏ chọn",
+    "more": "Thêm",
+    "done": "Xong",
+    "open": "Mở",
+    "download": "Tải xuống",
+    "signIn": "Đăng nhập",
+    "signOut": "Đăng xuất"
+  },
+  "state": {
+    "identity": {
+      "minting": "Đang tạo",
+      "active": "Hoạt động",
+      "cooling": "Đang nghỉ",
+      "degraded": "Suy giảm",
+      "retired": "Ngừng sử dụng"
+    },
+    "task": {
+      "queued": "Đang chờ",
+      "running": "Đang chạy",
+      "done": "Xong",
+      "failed": "Thất bại"
+    },
+    "outcome": {
+      "ok": "Thành công",
+      "business_error": "Không có nội dung",
+      "risk_control": "Kiểm soát rủi ro",
+      "network_error": "Lỗi mạng"
+    },
+    "circuit": {
+      "closed": "Đóng mạch",
+      "half_open": "Mở một nửa",
+      "open": "Ngắt mạch"
+    },
+    "health": {
+      "healthy": "Ổn định",
+      "unhealthy": "Có sự cố",
+      "unknown": "Không rõ"
+    },
+    "key": {
+      "active": "Hoạt động",
+      "revoked": "Đã thu hồi",
+      "expired": "Hết hạn"
+    },
+    "role": {
+      "admin": "Quản trị viên",
+      "operator": "Vận hành",
+      "viewer": "Người xem",
+      "demo": "Demo"
+    },
+    "unknown": "Không rõ",
+    "download": {
+      "queued": "Đang chờ",
+      "running": "Đang tải xuống",
+      "done": "Đã lưu",
+      "partial": "Lưu một phần",
+      "failed": "Thất bại",
+      "cancelled": "Đã huỷ"
+    },
+    "transcription": {
+      "queued": "Đang chờ",
+      "running": "Đang chuyển văn bản",
+      "done": "Hoàn tất",
+      "failed": "Thất bại",
+      "cancelled": "Đã huỷ"
+    },
+    "credential": {
+      "ok": "Đầy đủ",
+      "missing": "Thiếu",
+      "too_short": "Quá ngắn",
+      "unknown": "Không đọc được"
+    }
+  },
+  "table": {
+    "columns": "Cột",
+    "columnsHint": "Chọn các cột cần hiển thị",
+    "density": "Mật độ",
+    "densityCompact": "Gọn",
+    "densityComfortable": "Thoáng",
+    "sortAscending": "Sắp xếp tăng dần",
+    "sortDescending": "Sắp xếp giảm dần",
+    "sortNone": "Chưa sắp xếp",
+    "selected": "{count, plural, one {Đã chọn # dòng} other {Đã chọn # dòng}}",
+    "rowCount": "{count, plural, one {# dòng} other {# dòng}}",
+    "loading": "Đang tải dữ liệu",
+    "emptyTitle": "Chưa có gì ở đây",
+    "emptyDescription": "Không có bản ghi nào khớp với bộ lọc hiện tại."
+  },
+  "pagination": {
+    "loadMore": "Tải thêm",
+    "noMore": "Hết kết quả",
+    "page": "Trang {page}",
+    "perPage": "Mỗi trang"
+  },
+  "time": {
+    "never": "Chưa bao giờ",
+    "localTimeZone": "Thời gian hiển thị theo {zone}",
+    "utcNote": "Lưu theo UTC, hiển thị theo giờ địa phương",
+    "duration": "Thời lượng",
+    "timestamp": "Thời điểm"
+  },
+  "theme": {
+    "label": "Giao diện",
+    "dark": "Tối",
+    "light": "Sáng",
+    "system": "Theo hệ thống",
+    "toggle": "Đổi giao diện"
+  },
+  "language": {
+    "label": "Ngôn ngữ",
+    "en": "English",
+    "zh": "中文",
+    "vi": "Tiếng Việt"
+  },
+  "nav": {
+    "primary": "Điều hướng chính",
+    "collapse": "Thu gọn thanh bên",
+    "expand": "Mở rộng thanh bên",
+    "openMenu": "Mở menu điều hướng",
+    "closeMenu": "Đóng menu điều hướng",
+    "skipToContent": "Chuyển đến nội dung",
+    "about": "Giới thiệu"
+  },
+  "field": {
+    "required": "Bắt buộc",
+    "optional": "Không bắt buộc",
+    "searchPlaceholder": "Tìm kiếm"
+  },
+  "value": {
+    "yes": "Có",
+    "no": "Không",
+    "none": "Không có",
+    "all": "Tất cả",
+    "missing": "Không có dữ liệu",
+    "enabled": "Đã bật",
+    "disabled": "Đã tắt"
+  },
+  "loading": "Đang tải",
+  "toast": {
+    "dismiss": "Bỏ qua",
+    "dismissAll": "Bỏ qua tất cả",
+    "region": "Thông báo"
+  },
+  "dialog": {
+    "close": "Đóng hộp thoại",
+    "confirmTitle": "Bạn có chắc không?",
+    "typeToConfirm": "Nhập {phrase} để xác nhận"
+  },
+  "secret": {
+    "masked": "Giá trị đã ẩn",
+    "cannotReveal": "Giá trị đầy đủ không bao giờ được gửi tới bảng điều khiển nên không thể hiển thị ở đây.",
+    "shownOnce": "Chỉ hiển thị một lần. Hãy sao chép ngay, sau này không thể lấy lại."
+  },
+  "id": {
+    "copy": "Sao chép id",
+    "copied": "Đã sao chép id",
+    "full": "Giá trị đầy đủ"
+  },
+  "code": {
+    "copy": "Sao chép JSON",
+    "expand": "Hiện tất cả",
+    "collapse": "Thu gọn",
+    "lines": "{count, plural, one {# dòng} other {# dòng}}"
+  },
+  "chart": {
+    "noData": "Không có dữ liệu trong khoảng này",
+    "legend": "Chuỗi dữ liệu",
+    "toggleSeries": "Bật/tắt chuỗi dữ liệu",
+    "timeZoneNote": "Giờ địa phương ({zone})"
+  },
+  "empty": {
+    "title": "Không có gì để hiển thị",
+    "description": "Chưa có dữ liệu ở đây."
+  },
+  "task": {
+    "failed": "Tác vụ {taskId} thất bại."
+  },
+  "layout": {
+    "splitter": "Đổi kích thước cột",
+    "splitterAt": "Đổi kích thước cột, vạch chia {index, number}"
+  }
+}

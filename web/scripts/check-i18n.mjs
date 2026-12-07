@@ -22,7 +22,7 @@ const localesDir = resolve(here, '..', 'src', 'locales')
 const errorsPy = resolve(here, '..', '..', 'src', 'dtk', 'core', 'errors.py')
 const apiRoutesDir = resolve(here, '..', '..', 'src', 'dtk', 'api', 'routes')
 
-const LANGUAGES = ['en', 'zh']
+const LANGUAGES = ['en', 'zh', 'vi']
 const NAMESPACES = ['common', 'console', 'errors', 'setup']
 
 const problems = []

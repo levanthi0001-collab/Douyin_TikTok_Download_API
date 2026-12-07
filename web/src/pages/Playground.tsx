@@ -28,6 +28,7 @@ import type { DecodedParameter } from '@/components'
 import { useApiMutation } from '@/hooks'
 import { apiPost, apiRequest, isApiError, type ApiError, type ResponseMeta } from '@/lib/api'
 import { paths } from '@/lib/endpoints'
+import { isLanguage } from '@/lib/language'
 import { canOpen } from '@/lib/nav'
 import { POLL } from '@/lib/query'
 import { atLeast } from '@/lib/roles'
@@ -926,7 +927,7 @@ export default function Playground() {
         path,
         query: preview.query,
         body: preview.body,
-        language: i18n.language.startsWith('zh') ? 'zh' : 'en',
+        language: isLanguage(i18n.language) ? i18n.language : 'en',
       }),
     // The snippet mirrors the form, so it is rebuilt whenever the form changes.
     [snippet, endpoint.method, path, preview.query, preview.body, i18n.language],

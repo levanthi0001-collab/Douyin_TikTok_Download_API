@@ -19,7 +19,7 @@
 
 import { readStored, writeStored } from './storage'
 
-export const LANGUAGES = ['en', 'zh'] as const
+export const LANGUAGES = ['en', 'zh', 'vi'] as const
 
 export type Language = (typeof LANGUAGES)[number]
 
@@ -29,6 +29,7 @@ export const DEFAULT_LANGUAGE: Language = 'en'
 export const INTL_LOCALE: Record<Language, string> = {
   en: 'en-US',
   zh: 'zh-CN',
+  vi: 'vi-VN',
 }
 
 const STORAGE_KEY = 'language'
