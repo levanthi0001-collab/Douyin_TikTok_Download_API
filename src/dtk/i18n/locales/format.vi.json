@@ -1,0 +1,58 @@
+{
+  "count": {
+    "scale": [
+      {
+        "threshold": 1000000000,
+        "suffix": "B"
+      },
+      {
+        "threshold": 1000000,
+        "suffix": "M"
+      },
+      {
+        "threshold": 1000,
+        "suffix": "K"
+      }
+    ],
+    "group_separator": ".",
+    "suffix_separator": ""
+  },
+  "relative": {
+    "now": "vừa xong",
+    "past": "{value} {unit} trước",
+    "future": "sau {value} {unit}"
+  },
+  "duration": {
+    "pattern": "{value} {unit}"
+  },
+  "units": {
+    "second": {
+      "one": "giây",
+      "other": "giây"
+    },
+    "minute": {
+      "one": "phút",
+      "other": "phút"
+    },
+    "hour": {
+      "one": "giờ",
+      "other": "giờ"
+    },
+    "day": {
+      "one": "ngày",
+      "other": "ngày"
+    },
+    "week": {
+      "one": "tuần",
+      "other": "tuần"
+    },
+    "month": {
+      "one": "tháng",
+      "other": "tháng"
+    },
+    "year": {
+      "one": "năm",
+      "other": "năm"
+    }
+  }
+}

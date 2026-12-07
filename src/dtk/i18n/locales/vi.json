@@ -1,0 +1,1102 @@
+{
+  "common": {
+    "unknown": "không rõ",
+    "never": "chưa từng",
+    "all_platforms": "tất cả nền tảng"
+  },
+  "state": {
+    "identity": {
+      "minting": "Đang tạo",
+      "active": "Đang hoạt động",
+      "cooling": "Đang nghỉ",
+      "degraded": "Suy giảm",
+      "retired": "Đã ngừng sử dụng"
+    },
+    "task": {
+      "queued": "Đang chờ",
+      "running": "Đang chạy",
+      "done": "Hoàn tất",
+      "failed": "Thất bại"
+    }
+  },
+  "outcome": {
+    "ok": "Thành công",
+    "business_error": "Lỗi nghiệp vụ",
+    "risk_control": "Kiểm soát rủi ro",
+    "network_error": "Lỗi mạng"
+  },
+  "notify": {
+    "severity": {
+      "error": "Lỗi",
+      "warning": "Cảnh báo",
+      "info": "Thông tin"
+    },
+    "endpoint_circuit_open": {
+      "title": "Endpoint bị ngắt mạch",
+      "body": "{platform} {endpoint} đã bị ngắt mạch: {risk_rate}% trong {samples} request gần nhất bị kiểm soát rủi ro chặn. Endpoint sẽ được thăm dò lại sau {retry_after} giây."
+    },
+    "pool_empty": {
+      "title": "Kho danh tính trống",
+      "body": "Không còn danh tính nào đang hoạt động cho {platform}. Các request sẽ được xếp hàng chờ hoặc bị từ chối cho đến khi kho phục hồi."
+    },
+    "pool_below_min": {
+      "title": "Kho danh tính dưới mức tối thiểu",
+      "body": "{platform} có {active} danh tính đang hoạt động, thấp hơn mức tối thiểu đã cấu hình là {minimum}."
+    },
+    "proxy_unhealthy": {
+      "title": "Không kết nối được proxy",
+      "body": "Proxy {proxy} thất bại {failures} lần thăm dò liên tiếp và đã bị loại khỏi vòng xoay."
+    },
+    "signature_stale": {
+      "title": "Thuật toán ký có thể đã lỗi thời",
+      "body": "Chữ ký cục bộ không khớp với trình duyệt cho {platform} {endpoint} ở {parameters}. Nền tảng đó sẽ được ký qua browser-rpc cho đến khi thuật toán gốc được port lại."
+    },
+    "cookie_expiring": {
+      "title": "Cookie phiên đăng nhập sắp hết hạn",
+      "body": "Danh tính {identity_id} sẽ hết hạn sau {days} ngày. Hãy nhập lại để giữ nguyên kho danh tính đã đăng nhập."
+    },
+    "backup_failed": {
+      "title": "Backup thất bại",
+      "body": "Backup theo lịch chưa hoàn tất: {reason}."
+    },
+    "footer": "Được gửi từ máy chủ dtk của bạn. Các kênh cảnh báo được cấu hình trong bảng điều khiển.",
+    "test": {
+      "title": "Cảnh báo thử nghiệm",
+      "body": "Đây là cảnh báo thử nghiệm từ máy chủ dtk của bạn, được gửi tới kênh {channel} vì có người yêu cầu trong bảng điều khiển. Không có sự cố nào và bạn không cần làm gì."
+    },
+    "capacity_warning": {
+      "title": "Ổ đĩa sắp đầy",
+      "body": "{detail}. Thu thập nền vẫn đang chạy; nó sẽ tự động tạm dừng ở mức {hard_stop}%."
+    },
+    "capacity_paused": {
+      "title": "Đã tạm dừng thu thập nền",
+      "body": "{detail}. Các tác vụ tải xuống mới và thu thập theo lịch đã dừng để máy chủ vẫn phục vụ được các lượt đọc. Không có gì bị xoá; hãy giải phóng dung lượng hoặc tăng capacity.hard_stop_percent để tiếp tục."
+    },
+    "media_evicted": {
+      "title": "Đã dọn dẹp media đã lưu",
+      "body": "Đã xoá {files} tải xuống ({freed}) để giữ dưới giới hạn media {ceiling}. Các tải xuống đã ghim không bị động đến, và mọi bản ghi vẫn còn trong kho lưu trữ - chỉ các tệp bị xoá."
+    }
+  },
+  "settings": {
+    "description": {
+      "sched": {
+        "max_wait_seconds": "Thời gian một request chờ danh tính rảnh trước khi chuyển thành tác vụ nền.",
+        "queue_max": "Số request tối đa được xếp hàng chờ danh tính. Vượt quá mức này, API từ chối ngay kèm Retry-After.",
+        "cooldown_base_seconds": "Thời gian một danh tính được nghỉ sau lần đầu bị kiểm soát rủi ro. Mỗi lần bị liên tiếp, thời gian này tăng gấp đôi.",
+        "cooldown_max_seconds": "Mức trần thời gian nghỉ. Danh tính chạm mức này sẽ bị đánh dấu suy giảm thay vì tiếp tục nghỉ.",
+        "circuit_risk_threshold": "Tỷ lệ kiểm soát rủi ro mà khi vượt quá thì endpoint bị ngắt mạch, trong khoảng từ 0 đến 1.",
+        "circuit_min_samples": "Số request tối thiểu cần quan sát trước khi endpoint có thể bị ngắt mạch, để một loạt lỗi ngắn không thể gây ngắt mạch.",
+        "circuit_min_identities": "Số danh tính khác nhau phải cùng thất bại trước khi endpoint bị ngắt mạch. Nhờ đó phân biệt được endpoint bị hỏng với một danh tính đơn lẻ bị hỏng."
+      },
+      "pool": {
+        "target_size": "Số danh tính mà kho cố gắng duy trì cho mỗi nền tảng.",
+        "min_size": "Mức tối thiểu cho mỗi nền tảng. Xuống dưới mức này sẽ phát cảnh báo và kích hoạt tạo danh tính.",
+        "health_prior": "Tỷ lệ thành công giả định cho danh tính chưa có lịch sử, trong khoảng từ 0 đến 1. Giá trị này quyết định danh tính vừa tạo được lập lịch sớm đến mức nào.",
+        "max_fail_streak": "Số lần thất bại liên tiếp mà sau đó danh tính không còn được tính vào mức của kho, để bộ bổ sung tạo danh tính thay thế thay vì tính cả một phiên đăng nhập không phục vụ được gì. Chuỗi thất bại được dùng thay cho điểm tình trạng vì điểm này trống cho đến khi có lưu lượng, và việc chấm danh tính vừa tạo là không dùng được sẽ biến mức tối thiểu thành một vòng lặp tạo danh tính.",
+        "retire_fail_streak": "Số lần thất bại liên tiếp mà sau đó danh tính khách đã tạo sẽ tự động bị ngừng sử dụng và cookie của nó bị xoá. Chỉ áp dụng khi nền tảng vẫn còn danh tính dưới ngưỡng pool.max_fail_streak - khi mọi danh tính đều thất bại, tức nền tảng đang từ chối tất cả, thì không danh tính nào bị ngừng sử dụng. Danh tính được nhập, nhất là danh tính đã đăng nhập, không bao giờ bị ngừng sử dụng tự động. Không bao giờ thấp hơn pool.max_fail_streak. 0 để tắt. Kiểm tra mỗi năm phút.",
+        "douyin": {
+          "min_size": "Ngưỡng tạo danh tính chỉ riêng cho Douyin. -1 theo pool.min_size; 0 tắt tạo danh tính tự động cho Douyin, cùng với các cảnh báo pool_empty và pool_below_min của nó. Danh tính bạn nhập hoặc tạo thủ công vẫn hoạt động.",
+          "target_size": "Mục tiêu bổ sung chỉ riêng cho Douyin. -1 theo pool.target_size. Giá trị thấp hơn ngưỡng tạo danh tính của nền tảng này sẽ được nâng lên bằng ngưỡng đó.",
+          "guests_first": "Ưu tiên dùng danh tính khách cho các endpoint Douyin không cần đăng nhập, và chỉ dùng danh tính đã đăng nhập khi không danh tính khách nào xử lý được. Bật theo mặc định: danh tính khách được tạo miễn phí, còn danh tính đã đăng nhập là tài khoản của một người nào đó, và một request mà danh tính khách trả lời y hệt chỉ làm hao mòn danh tính đã đăng nhập vốn cần cho các endpoint yêu cầu đăng nhập. Các endpoint cần đăng nhập vẫn ưu tiên hoặc bắt buộc dùng danh tính đã đăng nhập. Khi tắt, danh tính đã đăng nhập và danh tính khách dùng chung mọi endpoint.",
+          "direct_egress": "Khi đã cấu hình proxy, IP của chính máy này được tính là thêm một lối ra: khi mọi proxy đều đã mang một danh tính Douyin, một danh tính nữa sẽ được tạo trên IP của máy, và giống như proxy, IP này chỉ mang một danh tính. Bật theo mặc định. Hãy tắt khi máy này không truy cập trực tiếp được Douyin - ví dụ máy chủ ở Trung Quốc đại lục chỉ có proxy cho TikTok: việc tạo danh tính trên IP của máy sẽ liên tục thất bại, và mỗi lần thất bại khiến việc tự động bổ sung phải lùi lại chờ. Khi hoàn toàn không có proxy, IP của máy là lối ra duy nhất và công tắc này không có tác dụng."
+        },
+        "tiktok": {
+          "min_size": "Ngưỡng tạo danh tính chỉ riêng cho TikTok. -1 theo pool.min_size; 0 tắt tạo danh tính tự động cho TikTok, cùng với các cảnh báo pool_empty và pool_below_min của nó. Danh tính bạn nhập hoặc tạo thủ công vẫn hoạt động.",
+          "target_size": "Mục tiêu bổ sung chỉ riêng cho TikTok. -1 theo pool.target_size. Giá trị thấp hơn ngưỡng tạo danh tính của nền tảng này sẽ được nâng lên bằng ngưỡng đó.",
+          "guests_first": "Ưu tiên dùng danh tính khách cho các endpoint TikTok không cần đăng nhập, và chỉ dùng danh tính đã đăng nhập khi không danh tính khách nào xử lý được. Bật theo mặc định: danh tính khách được tạo miễn phí, còn danh tính đã đăng nhập là tài khoản của một người nào đó, và một request mà danh tính khách trả lời y hệt chỉ làm hao mòn danh tính đã đăng nhập vốn cần cho các endpoint yêu cầu đăng nhập. Các endpoint cần đăng nhập vẫn ưu tiên hoặc bắt buộc dùng danh tính đã đăng nhập. Khi tắt, danh tính đã đăng nhập và danh tính khách dùng chung mọi endpoint.",
+          "direct_egress": "Khi đã cấu hình proxy, IP của chính máy này được tính là thêm một lối ra: khi mọi proxy đều đã mang một danh tính TikTok, một danh tính nữa sẽ được tạo trên IP của máy, và giống như proxy, IP này chỉ mang một danh tính. Bật theo mặc định. Hãy tắt khi máy này không truy cập trực tiếp được TikTok - ví dụ máy chủ ở Trung Quốc đại lục chỉ có proxy cho TikTok: việc tạo danh tính trên IP của máy sẽ liên tục thất bại, và mỗi lần thất bại khiến việc tự động bổ sung phải lùi lại chờ. Khi hoàn toàn không có proxy, IP của máy là lối ra duy nhất và công tắc này không có tác dụng."
+        }
+      },
+      "signing": {
+        "mode": "Trình ký nào tạo chữ ký cho request: trình duyệt, các thuật toán chạy trong tiến trình, hoặc tự động chuyển đổi giữa hai loại.",
+        "fallback_enabled": "Có cho phép dùng trình ký không được chế độ này ưu tiên khi trình ký ưu tiên không khả dụng hay không. Tắt tuỳ chọn này là cách để biết trình ký nào thực sự đang xử lý lưu lượng.",
+        "rpc_timeout_seconds": "Thời gian tối đa cho một lần ký qua browser-rpc."
+      },
+      "cache": {
+        "content_ttl": "Thời gian chi tiết video đã phân tích được dùng lại trước khi lấy lại từ đầu.",
+        "author_ttl": "Thời gian hồ sơ người dùng, âm thanh hoặc hashtag đã phân tích được dùng lại.",
+        "list_ttl": "Thời gian một trang danh sách hoặc phòng live đã phân tích được dùng lại. Danh sách thay đổi thường xuyên hơn một mục đơn lẻ, nên giá trị này thường ngắn nhất trong ba giá trị."
+      },
+      "snapshot": {
+        "min_interval_seconds": "Khoảng thời gian xoá trùng lặp cho lịch sử nội dung. Bản chụp thứ hai của cùng một mục trong khoảng này sẽ bị bỏ qua thay vì được lưu."
+      },
+      "retention": {
+        "request_log_days": "Thời gian giữ các dòng log của từng request trước khi bị xoá. Bản chụp nội dung không bao giờ bị xoá tự động.",
+        "identity_events_days": "Thời gian giữ các thay đổi trạng thái danh tính. Đủ dài để giải thích vì sao một danh tính bị ngừng sử dụng.",
+        "task_days": "Thời gian giữ các dòng tác vụ đã hoàn tất.",
+        "task_result_hours": "Thời gian giữ dữ liệu kết quả của tác vụ. Ngắn hơn chính dòng tác vụ vì dữ liệu kết quả là phần chiếm nhiều dung lượng.",
+        "retired_identity_days": "Thời gian giữ dòng của một danh tính kể từ khi nó bị ngừng sử dụng. Cookie đã bị xoá ngay khi ngừng sử dụng; đây chỉ là bản ghi rằng danh tính đó từng tồn tại, và nếu không có giới hạn thời gian thì bảng sẽ tăng thêm một dòng cho mỗi danh tính mà kho từng mất."
+      },
+      "api": {
+        "default_language": "Ngôn ngữ dùng khi request không chỉ định. Request luôn có thể ghi đè bằng ?lang= hoặc header Accept-Language.",
+        "default_rate_limit_per_min": "Số request mỗi phút cho phép với một API key. Dùng để chống lạm dụng, không phải để tính phí.",
+        "max_wait_seconds": "Giá trị lớn nhất mà bên gọi có thể truyền vào ?wait=. Giá trị này giới hạn thời gian một request có thể giữ kết nối mở.",
+        "mcp_tool_timeout": "Thời gian tối đa một lần gọi công cụ MCP được chạy trước khi bị huỷ."
+      },
+      "security": {
+        "url_allowlist": "Các hostname bổ sung mà link rút gọn được phép chuyển hướng qua. Danh sách nền tảng tích hợp sẵn luôn được áp dụng; mỗi mục được so khớp theo toàn bộ hostname, không thuộc nền tảng nào và làm rộng bề mặt SSRF, vì vậy chỉ thêm khi cần cứu một chuỗi chuyển hướng bị đứt ở một bước không có trong danh sách.",
+        "cors_allow_origins": "Các origin trình duyệt được phép gọi API này. Để trống nghĩa là chỉ cho phép cùng origin. '*' sẽ trao API key của bạn cho bất kỳ trang web nào người dùng truy cập.",
+        "cors_allow_credentials": "Có cho phép request khác origin mang cookie hay không. Chỉ có ý nghĩa khi có danh sách origin cụ thể; không thể kết hợp với '*'.",
+        "enable_task_webhook": "Có cho phép tác vụ gọi lại URL do bên gọi cung cấp hay không. URL đó là một hướng tấn công SSRF, nên tuỳ chọn này tắt theo mặc định."
+      },
+      "notify": {
+        "enabled": "Công tắc chính cho cảnh báo gửi đi. Khi tắt, cảnh báo vẫn được ghi lại nhưng không gửi đi.",
+        "channels": "Nơi nhận cảnh báo: danh sách mô tả kênh, mỗi kênh gồm loại, url và ngôn ngữ.",
+        "language": "Ngôn ngữ của nội dung cảnh báo, áp dụng cho các kênh không tự chỉ định ngôn ngữ."
+      },
+      "system": {
+        "check_updates": "Có cho phép bảng điều khiển hỏi GitHub mỗi ngày một lần xem có bản phát hành mới hơn hay không. Request do trình duyệt của người vận hành thực hiện, không bao giờ do máy chủ này, và tuỳ chọn này bật theo mặc định."
+      },
+      "security.request_proxy": "Có cho phép bên gọi truyền ?proxy= để định tuyến request qua lối ra của riêng họ hay không. 'deny' từ chối tham số này, 'public' chỉ cho phép địa chỉ định tuyến công khai, còn 'any' cho phép cả loopback và dải địa chỉ riêng - điều này cho phép bất kỳ ai có API key truy cập vào mạng nội bộ của chính máy chủ này.",
+      "api.public_endpoints": "Các endpoint mà máy chủ này phục vụ không cần API key, mỗi mục viết dạng '<METHOD> <path>' đúng như tài liệu API hiển thị, ví dụ 'GET /api/v1/{{platform}}/video'. Để trống nghĩa là mọi thứ đều cần thông tin xác thực, đây là mặc định. Các endpoint quản trị, xác thực và thiết lập không bao giờ được mở, bất kể danh sách có gì.",
+      "archive.enabled": "Giữ các bài đăng và tác giả đã phân tích trong cơ sở dữ liệu sau khi kết quả tác vụ hết hạn. Khi tắt, máy chủ chỉ giữ log và lịch sử số liệu, và bài đăng bạn phân tích hôm nay sẽ không tra cứu được vào ngày mai.",
+      "archive.store_raw": "Giữ thêm payload gốc chưa chỉnh sửa của từng nền tảng bên cạnh bản ghi đã chuẩn hoá, để sau này có thể tính lại một trường mới mà không cần thu thập lại. Tắt theo mặc định: các parser tạo payload này cho mọi đối tượng, khiến nó trở thành thứ lớn nhất mà máy chủ này có thể chọn lưu trữ.",
+      "retention.content_days": "Xoá các bài đăng đã lưu trữ được thấy lần cuối cách đây hơn số ngày này. 0 nghĩa là không bao giờ xoá, đây là mặc định - kho lưu trữ tồn tại chính là để tồn tại lâu hơn nền tảng. Ổ đĩa được bảo vệ bằng cơ chế giới hạn dung lượng.",
+      "capacity.warn_percent": "Phần trăm dung lượng ổ đĩa đã dùng mà tại đó máy chủ phát cảnh báo. Được đo trên hệ thống tệp, nên đã tính cả WAL, chỉ mục và mọi thứ khác dùng chung volume.",
+      "capacity.hard_stop_percent": "Phần trăm dung lượng ổ đĩa đã dùng mà tại đó thu thập nền và các tác vụ tải xuống mới tạm ngừng. Các lượt đọc API tương tác không bao giờ bị tạm dừng, và không có gì bị xoá - ổ đĩa đầy chỉ nên làm máy chủ suy giảm, không khiến nó ngừng hoạt động hay phá huỷ những gì đã thu thập.",
+      "media": {
+        "enabled": "Cho phép tải xuống media. Tắt sẽ từ chối các tác vụ mới và giữ nguyên các tệp đã lưu; công tắc này không xoá gì.",
+        "max_bytes": "Dung lượng ổ đĩa tối đa mà media đã lưu được chiếm. Vượt quá mức này, các tải xuống chưa ghim cũ nhất sẽ bị xoá cho đến khi dung lượng trở lại dưới giới hạn, và một cảnh báo sẽ cho biết những gì đã bị xoá. Tải xuống đã ghim không bao giờ bị xoá. 0 tắt hoàn toàn việc dọn dẹp.",
+        "max_file_bytes": "Giới hạn cho một tệp, tính theo số byte thực sự được ghi chứ không theo kích thước máy chủ khai báo. Lượt truyền nào chạm mức này sẽ bị từ chối và không để lại gì.",
+        "mirror_max_age_seconds": "Độ cũ tối đa của link media đã lưu trữ trước khi việc tải xuống phải phân tích lại bài đăng để lấy link mới. Link CDN có chữ ký hết hạn trong vài giờ; 0 luôn phân tích lại, tốn một request từ kho danh tính."
+      },
+      "watchlist": {
+        "enabled": "Chạy thu thập theo lịch. Tắt sẽ giữ nguyên các mục và mọi dữ liệu chúng đã thu thập; chỉ đơn giản là ngừng gửi các lượt chạy.",
+        "min_interval_seconds": "Khoảng thời gian ngắn nhất có thể đặt cho một mục tiêu theo dõi. Mục tiêu được thu thập vài giây một lần không tạo ra chuỗi thời gian tốt hơn - nó tiêu hết kho danh tính vào một tác giả và bỏ đói mọi thứ khác.",
+        "default_interval_seconds": "Khoảng thời gian mà mục tiêu mới được theo dõi nhận khi không chỉ định.",
+        "batch_size": "Số mục đến hạn mà một nhịp có thể đưa vào hàng đợi. Phần còn lại vẫn đến hạn và được xử lý ở nhịp sau, nhờ vậy danh sách theo dõi lớn được dàn trải trong vài phút thay vì dồn hết cùng lúc trước mặt người đang dùng API."
+      },
+      "archive.recheck_after_days": "Độ cũ tối đa của lần kiểm tra tồn tại gần nhất của một bài đăng trước khi được kiểm tra lại. Nhờ đó mới trả lời được câu hỏi \"những gì tôi đã lưu nay đã biến mất\" - không có nó, một bài đăng bị xoá ngay ngày sau khi được lưu trữ sẽ mãi được đánh dấu là còn tồn tại. 0 tắt việc kiểm tra lại.",
+      "archive.recheck_batch": "Số bài đăng được xác minh trong một lượt kiểm tra lại. Mỗi bài là một request thực qua kho danh tính, nên đây là tham số quyết định chi phí của câu trả lời.",
+      "archive.recheck_pause_seconds": "Số giây giữa các request riêng lẻ trong một lượt kiểm tra lại hoặc lưu toàn bộ lịch sử. Bộ lập lịch giãn nhịp request theo từng danh tính, nhưng không giúp gì với giới hạn của nền tảng tính số request theo địa chỉ - đo thực tế: 20 request trong 13 giây đều bị từ chối, trong khi một request một phút sau đó thành công. Không ai chờ các lượt này, nên chạy chậm không tốn gì.",
+      "security.webhook_secret": "Khoá bí mật dùng chung để ký callback của tác vụ, được gửi dưới dạng X-Dtk-Signature: sha256=<hmac of the exact body>. Không có nó, bên nhận không có cách nào phân biệt thông báo thật với request của bất kỳ ai đoán được URL callback. Để trống để gửi callback không ký.",
+      "demo": {
+        "enabled": "Công khai một tài khoản chỉ đọc dùng chung và một API key để bất kỳ ai cũng có thể dùng thử máy chủ này. Bật sẽ tạo cả hai và hiển thị chúng một lần; tắt sẽ kết thúc mọi phiên đăng nhập demo và vô hiệu hoá key, mà không xoá gì.",
+        "task_retention_minutes": "Thời gian giữ tác vụ do tài khoản demo khởi chạy trước khi đợt bảo trì xoá nó. Tính bằng phút, không phải ngày: dòng này chỉ tồn tại để bên gọi lấy câu trả lời, sau đó không ai đọc nữa."
+      }
+    }
+  },
+  "openapi": {
+    "description": "API dữ liệu tự host cho Douyin và TikTok. Gửi một liên kết, nhận lại nội dung đã chuẩn hoá.\n\nMọi response đều có cùng một envelope, kể cả khi lỗi: `success`, `data`, `error`, `meta`. Mã lỗi ổn định và không bao giờ được dịch; thông báo đi kèm được hiển thị theo ngôn ngữ bạn yêu cầu. Thêm `?lang=zh` vào bất kỳ endpoint nào, kể cả tài liệu này, để xem bằng tiếng Trung.\n\n### Một request hoạt động như thế nào\n\nLấy dữ liệu từ nền tảng tốn một lần gọi upstream thật trên một danh tính thật, và có thể mất vài giây. Vì vậy các endpoint dữ liệu **mặc định là bất đồng bộ**: chúng đưa công việc vào hàng đợi và trả về `202` ngay lập tức kèm task id.\n\n```\nPOST /api/v1/parse            -> 202 {{\"task_id\": \"...\", \"state\": \"queued\"}}\nGET  /api/v1/tasks/{{task_id}}  -> 200 {{\"state\": \"done\", \"data\": {{...}}}}\n```\n\nCó ba cách lấy kết quả, chúng chỉ khác nhau ở chỗ ai là bên chờ.\n\n**Poll tác vụ.** Gọi `GET /api/v1/tasks/{{task_id}}` cho đến khi `state` là `done` hoặc `failed`. Cách này luôn dùng được, và là cách mà client có event loop riêng nên dùng.\n\n**Để server chờ — `?wait=`.** Thêm `?wait=10` và kết nối sẽ được giữ cho đến khi tác vụ kết thúc, tối đa bấy nhiêu giây. Đây là cách biến lời gọi thành đồng bộ, dành cho các client hoàn toàn không thể poll: một iOS Shortcut, một lệnh shell một dòng, một bảng tính.\n\n- Xong kịp thời gian: `200`, kết quả nằm trong `data` đúng như endpoint tác vụ sẽ trả về. Tác vụ thất bại được trả về dưới dạng envelope lỗi thông thường, với mã trạng thái riêng của nó.\n- Chưa xong kịp: `202` kèm task id và `state: \"running\"`. **Đây không phải lỗi và không có gì bị mất** - công việc vẫn đang chạy, và chính task id đó sẽ lấy được kết quả sau đó một lát.\n- Vượt quá mức trần của instance (`api.max_wait_seconds`, hiển thị là `maximum` trên tham số): `400`. Bị từ chối thay vì lặng lẽ rút ngắn, vì bên gọi đã yêu cầu chặn năm phút cần biết rằng điều đó không được phép, nếu không họ sẽ hiểu `202` trả về sớm là thất bại.\n- Bỏ trống, `0`, hoặc số âm: `0` và số âm hoạt động khác nhau - `0` và bỏ trống đều trả về `202` ngay, còn giá trị âm là `400`.\n\nBên trong không có gì thay đổi: công việc đi qua cùng một hàng đợi trong cả hai trường hợp. `?wait=` chỉ quyết định ai giữ kết nối.\n\n**Được gọi lại — `callback_url`.** Truyền giá trị này khi gửi và kết quả hoàn tất sẽ được POST tới đó, nên không ai phải poll và không có gì bị chặn. Host phải nằm trong `security.url_allowlist` của người vận hành.\n\n### Đọc một kết quả nhiều lần\n\nKết quả tác vụ được giữ trong `retention.task_result_hours` và có thể lấy bao nhiêu lần tuỳ ý trong khoảng đó. Hai request giống hệt nhau gửi gần nhau được gộp vào một tác vụ thay vì chạy hai lần; `?refresh=true` bỏ qua cơ chế đó và cả cache response, và sẽ tiêu tốn một danh tính để làm vậy.",
+    "tag": {
+      "admin": "Quản trị instance; yêu cầu phạm vi quyền admin.",
+      "archive": "Những gì instance này đã thu thập. Được trả lời từ bộ nhớ cục bộ.",
+      "auth": "Đăng nhập, phiên đăng nhập và tài khoản bạn đang đăng nhập.",
+      "content": "Các thao tác đọc không phụ thuộc nền tảng: đưa cho bất kỳ endpoint nào ở đây một liên kết hoặc một id.",
+      "downloads": "Media mà instance này đã lưu trên ổ đĩa của chính nó. Là nơi lưu, không bao giờ là nơi chuyển tiếp: dữ liệu không bao giờ được stream ngược về bên gọi.",
+      "transcriptions": "Chuyển giọng nói thành văn bản toàn bộ, theo yêu cầu, cho các video đã lưu trên ổ đĩa.",
+      "ios": "iOS Shortcut mà instance này cung cấp, sẵn sàng để cài đặt.",
+      "setup": "Lần chạy đầu tiên: các endpoint duy nhất phản hồi trước khi có quản trị viên.",
+      "system": "Tình trạng, phiên bản và chẩn đoán.",
+      "tasks": "Gửi, poll và theo dõi sự kiện của tác vụ bất đồng bộ.",
+      "tools": "Công cụ: phân tích liên kết, ký và tạo danh tính khách."
+    },
+    "op": {
+      "transcriptions_create": {
+        "summary": "Chuyển giọng nói thành văn bản cho video đã tải xuống",
+        "description": "Tạo mới hoặc dùng lại bản chuyển giọng nói thành văn bản toàn bộ cho một video đã tải xuống hoàn tất. Kết quả đã có trả về 200; công việc mới hoặc được gộp trả về 202 trong khi đang chạy."
+      },
+      "transcriptions_get": {
+        "summary": "Đọc bản chuyển giọng nói thành văn bản",
+        "description": "Đọc văn bản đã lưu bền vững, ngôn ngữ, thời lượng, model, nguồn và metadata vòng đời."
+      },
+      "transcriptions_cancel": {
+        "summary": "Huỷ chuyển giọng nói thành văn bản",
+        "description": "Huỷ công việc chuyển giọng nói thành văn bản đang chờ hoặc đang chạy; kết quả đã hoàn tất giữ nguyên."
+      },
+      "transcriptions_list": {
+        "summary": "Liệt kê bản chuyển giọng nói thành văn bản",
+        "description": "Liệt kê các bản ghi chuyển giọng nói thành văn bản đã lưu, mới nhất trước, kèm bộ lọc và tiến độ trực tiếp nhưng không nhúng toàn bộ văn bản."
+      },
+      "transcriptions_delete": {
+        "summary": "Xoá bản ghi chuyển giọng nói thành văn bản",
+        "description": "Xoá nguyên tử văn bản và metadata chuyển giọng nói thành văn bản đã kết thúc, không xoá lượt tải xuống nguồn hay tệp media."
+      },
+      "api_keys_create": {
+        "summary": "Tạo API key",
+        "description": "Tạo một key và hiển thị nó một lần duy nhất."
+      },
+      "api_keys_list": {
+        "summary": "Liệt kê API key",
+        "description": "Mọi API key trên instance này, mới nhất trước."
+      },
+      "api_keys_revoke": {
+        "summary": "Thu hồi API key",
+        "description": "Thu hồi một API key."
+      },
+      "api_keys_update": {
+        "summary": "Đổi tên API key hoặc thay đổi phạm vi quyền",
+        "description": "Thay đổi tên hoặc phạm vi quyền của key mà không đổi chính key: nơi nào đang giữ key vẫn tiếp tục dùng nó, với phạm vi quyền mới từ lần gọi kế tiếp. Phạm vi quyền được thay thế chứ không cộng thêm, và bị chặn bởi phạm vi quyền của chính bạn. Bị từ chối với key đã thu hồi và với demo key công khai, vì phạm vi quyền của nó do bản demo quyết định."
+      },
+      "archive_backfill": {
+        "summary": "Lưu toàn bộ lịch sử của tác giả",
+        "description": "Duyệt bài đăng của một tác giả qua khỏi trang đầu tiên và lưu trữ từng bài. Cố ý tách riêng khỏi danh sách theo dõi: một mục theo dõi là để lấy cái mới và chạy mãi, còn lưu toàn bộ lịch sử là việc làm một lần với chi phí rất khác. Dừng ở trang rỗng đầu tiên, ở mức trần số trang, hoặc khi nền tảng báo không còn lịch sử."
+      },
+      "archive_delete": {
+        "summary": "Xoá bài đăng đã lưu trữ",
+        "description": "Lời gọi duy nhất trong kho lưu trữ có phá huỷ dữ liệu. Không thể hoàn tác và không có thùng rác: bản ghi bị xoá, tư cách thành viên trong các bộ sưu tập cũng mất theo, và trừ khi `media` là false, các tệp đã lưu cũng bị xoá khỏi ổ đĩa. `media` mặc định là true vì đó là ý nghĩa của \"xoá cái này\" với một video mà instance đang giữ. Tệp được xoá trước các dòng dữ liệu, nên trường hợp xấu nhất là dữ liệu không có bản ghi chứ không phải bản ghi đưa ra một lượt tải xuống mà nó không thể cung cấp."
+      },
+      "archive_export": {
+        "summary": "Xuất kho lưu trữ",
+        "description": "Stream mọi bài đăng khớp dưới dạng JSON phân tách bằng dòng mới, từng trang một thay vì gom vào bộ đệm, nên kích thước bộ sưu tập của bạn không làm hỏng việc xuất. Yêu cầu phạm vi quyền archive:export, mà các key đọc thông thường không có."
+      },
+      "archive_export_selected": {
+        "summary": "Xuất các bài đăng đã chọn",
+        "description": "Stream các bài đăng được nêu trong body dưới dạng JSON phân tách bằng dòng mới, cùng cấu trúc và cùng phạm vi quyền archive:export như bản xuất có lọc. Dành cho lựa chọn thủ công, không dùng chung bộ lọc nào: các thẻ được chọn qua nhiều trang. Bài đăng không có trong kho lưu trữ sẽ bị bỏ qua thay vì từ chối phần còn lại."
+      },
+      "archive_get": {
+        "summary": "Một bài đăng đã lưu trữ",
+        "description": "Một bài đăng như instance này thấy lần gần nhất, kèm manifest media. Các liên kết CDN đã ký bên trong sẽ hết hạn; URL web là phần còn tồn tại."
+      },
+      "archive_list": {
+        "summary": "Tìm trong kho lưu trữ",
+        "description": "Một trang những gì instance này đã thu thập, lần thấy mới nhất trước. Trả lời từ bộ nhớ cục bộ - không tốn danh tính nào, không lấy gì từ nền tảng, và bài đăng đã bị xoá sau đó vẫn còn ở đây với trạng thái availability ghi nhận điều đó. Các bộ lọc kết hợp với nhau; phân trang bằng cursor."
+      },
+      "archive_recheck": {
+        "summary": "Kiểm tra lại những gì còn tồn tại",
+        "description": "Xác minh các bài đăng đã lưu trữ vẫn còn trên nền tảng. Bài đăng đã bị xoá trả về not-found, đó là kết quả phát hiện chứ không phải lỗi: bản ghi được giữ và đánh dấu đã xoá, nên vẫn tìm kiếm và xuất được kèm sự thật đó. Mỗi bài đăng là một request thật qua kho danh tính, nên số lượng mỗi đợt có giới hạn và lượt kiểm tra chạy nền."
+      },
+      "archive_stats": {
+        "summary": "Tổng số trong kho lưu trữ",
+        "description": "Số bài đăng và tác giả mà instance này đang lưu, kèm phân tích theo từng nền tảng."
+      },
+      "audit_list": {
+        "summary": "Đọc log kiểm toán",
+        "description": "Các thao tác nhạy cảm, mới nhất trước."
+      },
+      "auth_demo": {
+        "summary": "Thông tin đăng nhập demo, cho trang đăng nhập",
+        "description": "Khi instance này chạy bản demo công khai, đây là tên đăng nhập và mật khẩu để điền sẵn vào form đăng nhập. Chỉ trả về `enabled: false` khi chế độ demo tắt."
+      },
+      "auth_login": {
+        "summary": "Đổi mật khẩu lấy Cookie phiên đăng nhập",
+        "description": "Đăng nhập vào console và nhận Cookie phiên đăng nhập."
+      },
+      "auth_logout": {
+        "summary": "Thu hồi phiên đăng nhập hiện tại",
+        "description": "Cố ý idempotent: đăng xuất hai lần không phải lỗi."
+      },
+      "auth_me": {
+        "summary": "Chủ thể đã xác thực",
+        "description": "Thông tin xác thực hiện tại thuộc về ai."
+      },
+      "auth_password": {
+        "summary": "Đổi mật khẩu của bạn",
+        "description": "Yêu cầu mật khẩu hiện tại ngay cả trong phiên đã xác thực."
+      },
+      "auth_session_revoke": {
+        "summary": "Thu hồi một phiên đăng nhập của bạn",
+        "description": "``session_ref`` là digest từ danh sách, không bao giờ là chính Token."
+      },
+      "auth_sessions": {
+        "summary": "Liệt kê các phiên đăng nhập đang hoạt động",
+        "description": "Mọi thiết bị đang đăng nhập bằng tài khoản của bạn."
+      },
+      "auth_sessions_revoke_all": {
+        "summary": "Đăng xuất mọi thiết bị khác",
+        "description": "Đăng xuất ở mọi nơi trừ thiết bị này."
+      },
+      "author_bookmarks": {
+        "summary": "Bài đăng mà một tài khoản đã lưu",
+        "description": "Một trang các bài đăng mà một tài khoản đã lưu, trên mọi thư mục - nửa còn lại của tab Đã lưu, trong khi /user/collections liệt kê các thư mục, và một tài khoản có thể có bài đã lưu mà không có thư mục nào. Luôn chỉ là danh sách của chính tài khoản đó, nên bắt buộc có identity: trỏ nó tới một danh tính được nhập từ phiên của chính tài khoản đó, và câu trả lời không bao giờ được cache. TikTok cũng nhận tài khoản và từ chối thẳng danh tính khách. Douyin hoàn toàn không nhận tài khoản - endpoint của nó trả lời về phiên đang gửi request - nên truyền url hoặc sec_user_id ở đó là lỗi chứ không bị lặng lẽ bỏ qua. Với thư mục công khai của người khác, hãy dùng /collection/posts."
+      },
+      "author_collections": {
+        "summary": "Thư mục đã lưu",
+        "description": "Một trang các thư mục đã lưu, mỗi thư mục cho biết nó có công khai hay không. Các nền tảng khác nhau ở chỗ bạn có thể hỏi về ai: TikTok nhận một tác giả, và danh tính khách thấy các thư mục công khai của tác giả đó, nên trang rỗng nghĩa là không có thư mục công khai chứ không phải không có thư mục. Douyin hoàn toàn không nhận tác giả - endpoint của nó không mang user id và chỉ trả lời về phiên đang gửi request, nên ở đó bắt buộc có identity và phải trỏ tới một danh tính được nhập, và câu trả lời không bao giờ được cache; truyền url hoặc sec_user_id ở đó là lỗi chứ không bị lặng lẽ bỏ qua. Để đọc nội dung bên trong một thư mục, hãy truyền id của nó cho /collection/posts."
+      },
+      "author_followers": {
+        "summary": "Tài khoản theo dõi một tác giả",
+        "description": "Một trang các tài khoản theo dõi một tác giả. Chỉ TikTok: Douyin chỉ cung cấp quan hệ theo dõi cho danh tính đã đăng nhập, nên yêu cầu ở đó sẽ trả về lỗi nêu tên các nền tảng có hỗ trợ."
+      },
+      "author_following": {
+        "summary": "Tài khoản mà một tác giả theo dõi",
+        "description": "Một trang các tài khoản mà một tác giả theo dõi. Chỉ TikTok, và các tài khoản ẩn phía này của quan hệ thường xuyên hơn nhiều so với danh sách người theo dõi, nên trang rỗng là câu trả lời phổ biến và đúng."
+      },
+      "author_likes": {
+        "summary": "Bài đăng mà một tác giả đã thích",
+        "description": "Một trang các bài đăng mà một tác giả đã thích công khai. TikTok trả lời request bằng danh tính khách, và trang rỗng thường có nghĩa là tác giả để chế độ riêng tư cho lượt thích. Douyin hoàn toàn không cung cấp danh sách này cho danh tính khách và cần một danh tính đã đăng nhập được nhập vào."
+      },
+      "author_posts": {
+        "summary": "Danh sách bài đăng của tác giả",
+        "description": "Một trang các bài đăng của chính một tác giả, mới nhất trước, cùng cấu trúc với endpoint một bài đăng. Phân trang bằng cursor."
+      },
+      "author_profile": {
+        "summary": "Hồ sơ tác giả",
+        "description": "Hồ sơ công khai của một tác giả: biệt danh, chữ ký cá nhân, ảnh đại diện, trạng thái xác minh và số người theo dõi, số đang theo dõi, số lượt thích và số bài đăng."
+      },
+      "author_reposts": {
+        "summary": "Bài đăng của người khác mà một tác giả đã đăng lại",
+        "description": "Một trang các bài đăng mà một tác giả đã đăng lại lên hồ sơ của mình. Chỉ TikTok. Đây là video của người khác, điểm phân biệt với /user/posts - TikTok dành cho chúng một tab riêng. Đây là tab công khai, nên danh tính khách đọc được mà không cần danh tính được nhập. Mỗi mục mang tác giả gốc chứ không phải tài khoản đã đăng lại."
+      },
+      "backup_create": {
+        "summary": "Tạo bản Backup",
+        "description": "Đưa một lần xuất vào hàng đợi."
+      },
+      "backup_list": {
+        "summary": "Liệt kê các bản Backup",
+        "description": "Các bản Backup mà server thấy được, mới nhất trước."
+      },
+      "backup_restore": {
+        "summary": "Khôi phục một bản Backup",
+        "description": "Đưa việc khôi phục một bản Backup vào hàng đợi."
+      },
+      "batch": {
+        "summary": "Gửi nhiều liên kết cùng lúc",
+        "description": "Gửi nhiều liên kết trong một lời gọi và trả về một task id cho mỗi liên kết. Mỗi liên kết được lập lịch độc lập, nên một lỗi không làm chậm phần còn lại."
+      },
+      "collection_detail": {
+        "summary": "Tên, ảnh bìa và kích thước của một thư mục đã lưu",
+        "description": "Metadata riêng của một thư mục đã lưu, truy vấn theo id. Chỉ TikTok. /user/collections liệt kê các thư mục của một tác giả nhưng phải hỏi thông qua chủ sở hữu; endpoint này chỉ cần id thư mục - tất cả những gì một liên kết chia sẻ mang theo - và vì vậy là cách duy nhất để biết một collection id lạ là gì. Nó cũng cho biết ai sở hữu thư mục và thư mục có công khai không. Thư mục công khai đọc được bằng danh tính khách; thư mục riêng tư cần danh tính được nhập từ phiên của chủ sở hữu."
+      },
+      "collection_posts": {
+        "summary": "Bài đăng trong một thư mục đã lưu",
+        "description": "Một trang các bài đăng trong một thư mục đã lưu, trên mọi nền tảng có tính năng này. Request chỉ định thư mục chứ không phải tài khoản, nên thư mục mà chủ sở hữu đã công khai đọc được bằng danh tính khách mà không cần nhập; thư mục riêng tư bị từ chối thay vì trả về rỗng. Trên TikTok, đây là chế độ xem thứ ba trong ba chế độ của tab Đã lưu, cùng với /user/collections và /user/bookmarks."
+      },
+      "collections_add": {
+        "summary": "Thêm bài đăng vào bộ sưu tập",
+        "description": "Thêm một bài đăng đã có trong bộ sưu tập là không làm gì chứ không phải lỗi: console gửi mọi thứ đang được chọn, và một phần lựa chọn thường đã có sẵn ở đó. Bài đăng không có trong kho lưu trữ sẽ bị bỏ qua, nên một thẻ cũ không làm từ chối mười chín thẻ còn lại. Trả về số bài đăng mới được thêm."
+      },
+      "collections_create": {
+        "summary": "Tạo bộ sưu tập",
+        "description": "Tạo một tập hợp có tên mới, rỗng cho đến khi bài đăng được thêm vào. Tên là duy nhất, không phân biệt hoa thường, và khoảng trắng trong tên được gộp lại. `note` là văn bản tự do mà console hiển thị dưới tên và không bao giờ được phân tích."
+      },
+      "collections_delete": {
+        "summary": "Xoá bộ sưu tập",
+        "description": "Xoá chính bộ sưu tập. Các bài đăng vẫn ở trong kho lưu trữ và tệp vẫn ở trên ổ đĩa: bộ sưu tập là một nhãn, và xoá nhãn không phải là xoá thứ được dán nhãn."
+      },
+      "collections_list": {
+        "summary": "Liệt kê bộ sưu tập",
+        "description": "Mọi bộ sưu tập, kèm số bài đăng trong mỗi bộ. Bộ sưu tập là cách nhóm duy nhất trong kho lưu trữ không được suy ra từ bài đăng: tác giả, nền tảng và ngày thu thập đều lấy từ bản ghi, còn bộ sưu tập đến từ quyết định của một người."
+      },
+      "collections_remove": {
+        "summary": "Bỏ bài đăng khỏi bộ sưu tập",
+        "description": "Chỉ xoá tư cách thành viên; các bài đăng vẫn ở trong kho lưu trữ. Dùng POST thay vì DELETE vì nó mang body, và DELETE có body là thứ mà các bên trung gian hay bỏ đi."
+      },
+      "collections_update": {
+        "summary": "Đổi tên bộ sưu tập",
+        "description": "Thay đổi tên, ghi chú, hoặc cả hai. Thành viên không bị ảnh hưởng. Gửi `note` là null để xoá ghi chú; bỏ hẳn trường này khỏi body để giữ nguyên nội dung hiện có - đây là hai request khác nhau mà nếu không thì trông giống hệt nhau."
+      },
+      "comment_replies": {
+        "summary": "Phản hồi dưới một bình luận",
+        "description": "Một trang các phản hồi bên dưới một bình luận. Truyền comment_id cùng với bài đăng, xác định bằng url hoặc aweme_id."
+      },
+      "comments": {
+        "summary": "Bình luận cấp cao nhất của bài đăng",
+        "description": "Một trang các bình luận cấp cao nhất của một bài đăng, kèm tác giả, số lượt thích và số phản hồi. Phân trang bằng cursor; response không có cursor là trang cuối."
+      },
+      "content_detail": {
+        "summary": "Một bài đăng, video hoặc album ảnh",
+        "description": "Một bài đăng - video hoặc album ảnh - kèm URL media, chú thích, thống kê và tác giả. Xác định bằng url hoặc aweme_id."
+      },
+      "demo_rotate": {
+        "summary": "Cấp lại thông tin đăng nhập demo",
+        "description": "Tạo mật khẩu demo và API key mới, thu hồi key cũ và kết thúc mọi phiên demo đang mở. Cả hai bí mật được trả về dạng rõ, và đây là lần duy nhất."
+      },
+      "demo_show": {
+        "summary": "Hiển thị tài khoản demo",
+        "description": "Những gì instance này công bố làm bản demo: có đang bật không, tên tài khoản, tiền tố API key, các phạm vi quyền của nó và mọi phạm vi quyền mà bản phát hành này công bố nhưng key chưa có. Không bao giờ hiển thị mật khẩu hay chính key."
+      },
+      "diagnose": {
+        "summary": "Chạy tự kiểm tra sáu bước",
+        "description": "Đưa vào hàng đợi đúng bước chẩn đoán mà trình hướng dẫn thiết lập chạy ở cuối (tài liệu 15)."
+      },
+      "downloads_delete_files": {
+        "summary": "Xoá tệp của một lượt tải xuống",
+        "description": "Xoá những gì một lượt tải xuống đã lưu và giữ lại bản ghi, khi đó bản ghi hiển thị là đã dọn dẹp - giống như khi mức trần dung lượng xoá nó, nên yêu cầu tải xuống lại sẽ mang tệp trở lại. Các lượt tải xuống của một bài đăng dùng chung một thư mục: thao tác này xoá thư mục đó và đánh dấu mọi bản ghi trong đó, và bị từ chối khi có bất kỳ lượt nào đang chạy hoặc đã ghim. Để xoá hẳn bài đăng và các bản ghi của nó, hãy dùng POST /api/v1/archive/delete."
+      },
+      "downloads_cancel": {
+        "summary": "Huỷ tải xuống",
+        "description": "Dừng một lượt truyền chưa hoàn tất. Không có gì bị xoá: các tệp đã xong vẫn giữ nguyên, và bản ghi vẫn còn trong mọi trường hợp. Để xoá tệp, dùng DELETE /api/v1/downloads/{{download_id}}/files, hoặc lượt dọn dẹp khi chạm mức trần."
+      },
+      "downloads_create": {
+        "summary": "Lưu media của bài đăng",
+        "description": "Tải media của một bài đăng đã lưu trữ về ổ đĩa của chính instance này. Nhận content key chứ không phải URL: không có gì bên gọi gửi lên quyết định host nào được kết nối. Trả về 202 kèm download id; các tệp được ghi vào volume của người vận hành và không bao giờ được trả ngược qua API này."
+      },
+      "downloads_dedupe": {
+        "summary": "Xoá trùng lặp lượt tải xuống",
+        "description": "Giữ một bản cho mỗi bài đăng và xoá phần còn lại. Tải xuống lại là chuyện bình thường - lần đầu thất bại, mirror đã cũ, tệp đã bị dọn - và mỗi lần thử để lại một dòng, những lần thành công để lại bản sao đầy đủ thứ hai của cùng một video. Bản mới nhất còn tệp sẽ được giữ: mới nhất vì nó lấy từ mirror mới nhất, còn tệp vì giữ một dòng đã bị dọn thay cho một dòng còn tệp sẽ xoá mất bản duy nhất đang có. Một thư mục chỉ bị xoá khi không còn dòng nào được giữ dùng chung nó - hai lượt tải xuống của một bài đăng nằm cùng thư mục, nên xoá đường dẫn của dòng cũ theo id sẽ xoá luôn tệp mà dòng mới vừa ghi. Gửi `dry_run` để xem những gì sẽ bị xoá."
+      },
+      "downloads_file": {
+        "summary": "Tải một tệp đã lưu",
+        "description": "Trả về cho trình duyệt một tệp mà instance này đã lưu. Đường dẫn được dựng lại từ bản ghi đã lưu - thư mục riêng của lượt tải xuống cộng một tên phải có trong danh sách tệp của nó - nên điều duy nhất bên gọi chọn là bản ghi nào, không bao giờ là đọc ở đâu trên ổ đĩa. Không lấy gì từ nền tảng: tệp đã bị dọn để giữ dưới mức trần media trả về 404, và yêu cầu tải xuống lại là cách khôi phục chúng."
+      },
+      "downloads_get": {
+        "summary": "Một lượt tải xuống",
+        "description": "Một lượt tải xuống và mọi tệp trong đó: tên, kích thước, sha256 và content type, cùng việc tệp có còn được lưu hay không."
+      },
+      "downloads_list": {
+        "summary": "Liệt kê lượt tải xuống",
+        "description": "Những gì instance này đã được yêu cầu lưu, mới nhất trước, kèm kích thước và sha256 của từng tệp. Dòng có on_disk là false đã được thu thập rồi sau đó bị xoá để giữ dưới mức trần media - khác với chưa từng tải, việc này có thể khôi phục bằng cách yêu cầu lại. Lượt tải xuống đang chạy còn mang progress, đọc trực tiếp từ trình tải xuống: số byte đã ghi, bytes_expected khi đã biết kích thước mọi tệp (null cho đến lúc đó), bytes_per_second trong vài giây gần nhất, và tương tự cho từng tệp. Giá trị này là null khi lượt tải xuống đã kết thúc."
+      },
+      "downloads_pin": {
+        "summary": "Ghim hoặc bỏ ghim lượt tải xuống",
+        "description": "Miễn một lượt tải xuống khỏi việc dọn dẹp theo dung lượng. Đây là cách duy nhất để giữ một tệp mà mức trần sẽ xoá, và bài đăng mà nền tảng đã xoá sau đó thì không thể tải lại."
+      },
+      "downloads_retry": {
+        "summary": "Thử lại lượt tải xuống",
+        "description": "Bắt đầu lại một lượt tải xuống đã kết thúc. Không có tính năng tải tiếp và cũng không thể có một cách hữu ích: sidecar ghi vào `<name>.part` và cắt bỏ nó ở mỗi lần thử, và nó được thiết kế như vậy vì URL media được ký và có hạn - dữ liệu đã lấy một giờ trước không thể tiếp tục với một liên kết giờ trả về 403. Yêu cầu lại mới là cách hiệu quả, và khi các mirror đã lưu đã cũ, nó phân tích lại bài đăng để lấy mirror mới trước. Bị từ chối khi lượt tải xuống vẫn đang chạy: lượt bị treo sẽ được đánh dấu thất bại bởi lượt bảo trì, và cho đến lúc đó lần thử thứ hai chỉ tranh chấp với lần đầu trong cùng một thư mục."
+      },
+      "downloads_storage": {
+        "summary": "Dung lượng lưu trữ media",
+        "description": "Media đã lưu đang chiếm bao nhiêu ổ đĩa và được phép chiếm bao nhiêu, đo trên volume thay vì cộng từ cơ sở dữ liệu, cùng việc container trình tải xuống có truy cập được không."
+      },
+      "endpoints_access": {
+        "summary": "Endpoint nào được phục vụ mà không cần key",
+        "description": "Mọi endpoint, kèm việc hiện tại có cần thông tin xác thực hay không."
+      },
+      "endpoints_health": {
+        "summary": "Tình trạng và trạng thái ngắt mạch theo từng endpoint",
+        "description": "Mọi endpoint đã khai báo, dù có lưu lượng hay không."
+      },
+      "health": {
+        "summary": "Tình trạng instance",
+        "description": "Báo cáo tình trạng của cơ sở dữ liệu, cache, browser RPC và kho danh tính. An toàn để poll từ công cụ giám sát uptime."
+      },
+      "identities_cookies": {
+        "summary": "Cookie jar của một danh tính chứa gì",
+        "description": "Tên Cookie, vai trò và giá trị đã che của một danh tính. Không bao giờ là chính các giá trị."
+      },
+      "identities_cookies_reveal": {
+        "summary": "Đọc đầy đủ Cookie của một danh tính",
+        "description": "Cookie jar đúng như khi được gửi, kèm cả giá trị. Có ghi log kiểm toán."
+      },
+      "identities_export": {
+        "summary": "Xuất danh tính ra tệp",
+        "description": "Toàn bộ danh tính, kèm cookie jar. Kết quả là một tệp thông tin xác thực."
+      },
+      "identities_import": {
+        "summary": "Nhập cookie jar đã đăng nhập",
+        "description": "Nhận diện định dạng nội dung dán, báo cáo những gì đã hiểu, rồi lưu lại. Một cookie jar đã đăng nhập chính là tài khoản đó: nền tảng hiếm khi khoá tài khoản vì dùng nó để đọc dữ liệu, nhưng không thể loại trừ khả năng bị khoá, và bạn tự chịu rủi ro khi nhập."
+      },
+      "identities_import_bundle": {
+        "summary": "Nhập tài liệu xuất",
+        "description": "Khôi phục danh tính từ tệp mà bản build này đã xuất, kèm cả fingerprint."
+      },
+      "identities_list": {
+        "summary": "Liệt kê danh tính kèm trạng thái và tình trạng",
+        "description": "Kho danh tính, mới nhất trước. Danh tính đã ngừng sử dụng bị loại trừ trừ khi đặt include_retired, state yêu cầu chúng, hoặc identity_id chỉ định một danh tính. Mỗi dòng cho biết khi nào phiên đăng nhập hết hạn (expires_at, null với danh tính khách). meta.total là số danh tính khớp, và meta.retired là số danh tính đã ngừng sử dụng bị cùng bộ lọc loại ra."
+      },
+      "identities_mint": {
+        "summary": "Tạo danh tính khách",
+        "description": "Đưa vào hàng đợi một tác vụ tạo cho mỗi danh tính được yêu cầu."
+      },
+      "identities_pool": {
+        "summary": "Mức của kho so với ngưỡng thấp",
+        "description": "Những gì tác vụ bổ sung chạy nền so sánh, theo từng nền tảng. `usable` đếm các danh tính còn sống có chuỗi lỗi liên tiếp vẫn dưới `pool.max_fail_streak` - không phải số dòng, vì một danh tính thất bại mọi request vẫn còn sống và nếu không sẽ khiến một kho đã chết trông vẫn đầy. Dưới `min_size`, worker tạo một danh tính mỗi phút cho đến khi kho trở lại `target_size`. Mỗi dòng nền tảng có cặp giá trị riêng: `pool.<platform>.min_size` / `target_size` khi được đặt, nếu không thì dùng cặp toàn cục `pool.min_size` / `pool.target_size` (`min_inherited` / `target_inherited` cho biết dùng cái nào). `auto` là false khi `min_size` của một nền tảng là 0, điều này tắt việc tự động tạo và cảnh báo mức thấp của nền tảng đó. `min_size` và `target_size` ở cấp cao nhất là cặp toàn cục. `can_mint` cho biết instance này có tạo được danh tính hay không, việc này cần container trình duyệt. Khi giá trị là false, các ngưỡng không có tác dụng và kho chỉ gồm những gì được nhập thủ công. `logins` đếm các danh tính đã đăng nhập của từng nền tảng: `rotating` là những danh tính mà cơ chế xoay vòng cấp cho các endpoint cần đăng nhập, `reserved` là những danh tính chỉ request chỉ định chúng mới dùng tới, `cooling` là những danh tính sẽ được cấp lại, `limited` là những danh tính chỉ được cấp ở nơi không cần đăng nhập. `login_required_for` nêu các endpoint trả về IDENTITY_LOGIN_REQUIRED khi `rotating` bằng không. `activity.backoffs` là thời gian backoff khi tạo danh tính theo từng nền tảng."
+      },
+      "identities_reset": {
+        "summary": "Đưa danh tính trở lại vòng xoay",
+        "description": "Xoá thời gian nghỉ và chuỗi lỗi liên tiếp, đánh dấu danh tính là active. Kho tự phục hồi và cố ý phục hồi chậm - một danh tính thất bại nhiều lần thường đáng bị theo dõi thêm - nên đây là cách ghi đè cho trường hợp mà cơ chế phục hồi không thể biết: các lỗi không phải do danh tính. Bị từ chối với danh tính đã ngừng sử dụng, vì cookie jar của nó đã bị xoá khi ngừng sử dụng; không còn phiên nào để đưa lại vòng xoay. Việc reset được ghi vào lịch sử của danh tính kèm trạng thái trước đó, nên bản ghi vẫn cho thấy danh tính từng gặp sự cố và có người đã quyết định khác."
+      },
+      "identities_rotation": {
+        "summary": "Chọn mục đích xoay vòng của một danh tính",
+        "description": "Giữ một danh tính ngoài vòng xoay, hoàn toàn hoặc với mọi endpoint trừ một số endpoint. null đưa nó trở lại cho mọi endpoint, là mặc định; danh sách rỗng chỉ giữ nó cho các request chỉ định nó bằng identity=; danh sách tên endpoint, phải thuộc nền tảng của chính danh tính, sẽ đưa các endpoint đó trở lại. Request chỉ định danh tính không bao giờ bị từ chối vì cài đặt này. Danh tính này không được tính vào mức của kho, và cài đặt không đi kèm khi xuất."
+      },
+      "identities_update": {
+        "summary": "Đổi ghi chú của danh tính",
+        "description": "Ghi ghi chú lưu kèm danh tính, chẳng hạn tài khoản mà phiên đăng nhập dùng, hoặc xoá nó. Một dòng, tối đa 200 ký tự sau khi cắt khoảng trắng; null hoặc để trống sẽ xoá. Không có gì trong luồng xử lý request đọc ghi chú này. Danh tính đã ngừng sử dụng vẫn giữ ghi chú và vẫn có thể sửa. Trả về danh tính như danh sách hiển thị."
+      },
+      "identities_coverage": {
+        "summary": "Cơ chế xoay vòng gửi danh tính nào tới mỗi endpoint",
+        "description": "Theo từng nền tảng và từng endpoint, số danh tính mà cơ chế xoay vòng có thể gửi, đếm theo cách bộ lập lịch đếm: một danh tính phục vụ một endpoint khi nó không có danh sách xoay vòng hoặc danh sách của nó có endpoint đó, và là `ready` khi active hoặc degraded. Mỗi nền tảng có `guests_first` (pool.<platform>.guests_first của nó) và `reserved` (danh tính chỉ phục vụ request chỉ định chúng); mỗi endpoint có `login`, `paging_login` và `session_bound` từ bảng năng lực, cùng với `ready`, `signed_in` (danh tính đã đăng nhập sẵn sàng), `cooling` và `dedicated` (danh tính sẵn sàng bị giới hạn trong danh sách có endpoint đó). Request chỉ định danh tính bằng identity= không bao giờ bị giới hạn bởi những điều này."
+      },
+      "identities_retire": {
+        "summary": "Ngừng sử dụng danh tính",
+        "description": "Ngừng sử dụng và xoá sạch. Thống kê được giữ lại, thông tin xác thực thì không (tài liệu 05)."
+      },
+      "identities_session": {
+        "summary": "Kiểm tra phiên đăng nhập của danh tính còn hiệu lực không",
+        "description": "Hỏi nền tảng mà danh tính này mang phiên đăng nhập."
+      },
+      "identities_test": {
+        "summary": "Kiểm tra một danh tính",
+        "description": "Đưa vào hàng đợi một request thật trên danh tính này."
+      },
+      "ios_shortcut": {
+        "summary": "Thông tin phát hành iOS Shortcut",
+        "description": "Phiên bản, liên kết tải xuống và ghi chú phát hành của iOS Shortcut đi kèm, hiển thị theo ngôn ngữ được yêu cầu."
+      },
+      "metrics_timeseries": {
+        "summary": "Lưu lượng request và kết quả theo thời gian",
+        "description": "Dữ liệu thô theo từng khoảng. Việc chọn chuỗi dữ liệu và phóng to diễn ra trên trình duyệt (tài liệu 07)."
+      },
+      "mix_posts": {
+        "summary": "Bài đăng trong một danh sách phát",
+        "description": "Một trang các bài đăng được gom trong một danh sách phát - series của Douyin, playlist của TikTok. /user/mixes liệt kê danh sách phát của một tác giả; bài đăng cũng mang id này: mix_info trên Douyin, playlistId trên TikTok."
+      },
+      "notify_test": {
+        "summary": "Gửi cảnh báo thử",
+        "description": "Chứng minh kênh hoạt động trước khi một sự cố phải dựa vào nó."
+      },
+      "parse": {
+        "summary": "Phân tích bất kỳ liên kết được hỗ trợ nào",
+        "description": "Nhận diện nền tảng và loại nội dung từ URL, rồi trả về bản ghi đã chuẩn hoá. Thêm ?wait= để chờ kết quả thay vì poll tác vụ."
+      },
+      "proxies_create": {
+        "summary": "Thêm một Proxy",
+        "description": "Thêm một egress vào kho."
+      },
+      "proxies_delete": {
+        "summary": "Xoá Proxy và ngừng sử dụng những gì dùng nó",
+        "description": "Xoá một egress, và ngừng sử dụng mọi danh tính gắn với nó."
+      },
+      "proxies_get": {
+        "summary": "Một Proxy và những gì dùng nó",
+        "description": "Một egress, kèm các danh tính gắn với nó: những danh tính sẽ bị ngừng sử dụng nếu xoá, và những danh tính dùng chung địa chỉ của nó."
+      },
+      "proxies_import": {
+        "summary": "Nhập hàng loạt danh sách Proxy đã dán",
+        "description": "Nhận một khối nhiều dòng và báo cáo kết quả của từng dòng."
+      },
+      "proxies_list": {
+        "summary": "Liệt kê Proxy",
+        "description": "Mọi egress đã cấu hình, cũ nhất trước."
+      },
+      "proxies_test": {
+        "summary": "Kiểm tra một Proxy",
+        "description": "Đưa vào hàng đợi một lượt kiểm tra kết nối và GeoIP cho egress này."
+      },
+      "proxies_update": {
+        "summary": "Cập nhật một Proxy",
+        "description": "Thay đổi URL, nhãn hoặc vị trí địa lý của một Proxy."
+      },
+      "request_log": {
+        "summary": "Đọc log request",
+        "description": "Các request gần đây, mới nhất trước, có lọc."
+      },
+      "settings_list": {
+        "summary": "Đọc mọi cài đặt runtime",
+        "description": "Mọi cài đặt runtime, kèm giá trị hiện tại và nguồn gốc của giá trị đó."
+      },
+      "settings_reset": {
+        "summary": "Đặt lại một cài đặt về giá trị kế thừa",
+        "description": "Xoá giá trị ghi đè để key quay về giá trị từ biến môi trường hoặc mặc định."
+      },
+      "settings_update": {
+        "summary": "Thay đổi một cài đặt runtime",
+        "description": "Thay đổi một cài đặt runtime; có hiệu lực mà không cần khởi động lại."
+      },
+      "setup_init": {
+        "summary": "Tạo tài khoản quản trị viên đầu tiên",
+        "description": "Dùng Setup Token và tạo quản trị viên."
+      },
+      "setup_status": {
+        "summary": "Instance này đã có quản trị viên chưa",
+        "description": "Buộc phải không cần xác thực: đây là điều trình hướng dẫn hỏi đầu tiên."
+      },
+      "system_capabilities": {
+        "summary": "Mỗi nền tảng cung cấp những gì",
+        "description": "Mọi nền tảng mà instance này biết, mỗi nền tảng kèm các thao tác nó cung cấp. Thao tác không có trong danh sách của một nền tảng sẽ trả về UNSUPPORTED_CONTENT ở đó. `session_bound` đánh dấu các thao tác chỉ trả lời về danh tính đang gửi request, các thao tác này bị từ chối nếu không có `identity`. `login` và `paging_login` cho biết danh tính khách mất gì ở mỗi thao tác - `none`, `preferred` hoặc `required` - ở trang đầu tiên và ở mọi trang sau, `paging_login` là null khi các trang sau không khác gì."
+      },
+      "task_cancel": {
+        "summary": "Huỷ tác vụ",
+        "description": "Bỏ một tác vụ chưa bắt đầu. Chỉ tác vụ đang chờ mới bị dừng; tác vụ đang chạy được để yên và báo là đang chạy, vì request của nó đang được xử lý và hạn mức của danh tính đã bị tiêu - ghi nhận một lỗi mà worker chưa từng gặp sẽ làm sai lệch tỷ lệ rủi ro của endpoint. Không có gì bị xoá."
+      },
+      "task_events": {
+        "summary": "Stream tiến độ tác vụ",
+        "description": "Server-sent events cho đến khi tác vụ kết thúc hoặc hết hạn chờ."
+      },
+      "task_get": {
+        "summary": "Lấy tác vụ",
+        "description": "Trả về trạng thái tác vụ và, khi đã xong, kết quả của nó. Kết quả có hạn; hãy gửi lại nếu tác vụ không còn."
+      },
+      "tools_decode": {
+        "summary": "Đọc ngược một tham số chữ ký",
+        "description": "Tách một tham số chữ ký và cho biết bên trong có gì - thao tác ngược của /tools/sign. Dán toàn bộ một URL đã ký và mọi tham số trong đó được giải mã dựa trên đúng chuỗi mà tham số đó niêm phong. Các giá trị là hash được gắn nhãn là hash và được so với một giá trị ứng viên thay vì đoán; các giá trị do nền tảng cấp thay vì tính toán được ghi rõ như vậy."
+      },
+      "tools_identity": {
+        "summary": "Tạo một danh tính khách và trả về",
+        "description": "Điều khiển một trình duyệt thật tới nền tảng và trả lại các Cookie mà nó được cấp - phần việc mà không thuật toán nào tạo ra được. Mất vài chục giây, yêu cầu identity:manage và vai trò vận hành, và không lưu gì: hãy dùng endpoint tạo danh tính của admin để thêm vào kho của chính instance này."
+      },
+      "tools_parse_batch": {
+        "summary": "Nhận diện nhiều liên kết và id cùng lúc",
+        "description": "`/tools/parse-url` trả lời từng cái một, không hợp với những gì người dùng thực sự có: một cột dán từ bảng tính, hoặc kết quả của một lần scrape. Không có gì ở đây chạm tới mạng, nên một nghìn dòng chỉ tốn một request và không tốn danh tính nào. Mỗi dòng được thử như một liên kết trước, rồi như một id bài đăng trần; id được kiểm tra với timestamp nhúng trong chính nó, vì cả hai nền tảng đều tạo id có 32 bit cao là giây Unix lúc cấp. Bước kiểm tra này không phân biệt được bài đăng chưa từng tồn tại với bài đã bị xoá - một id hợp lý vẫn là một id hợp lý - nhưng nó chỉ ra lỗi gõ miễn phí, thay vì để nó thành một request upstream tốn một danh tính chỉ để nhận lại cùng câu trả lời. Dòng trống và mục trùng lặp bị loại bỏ."
+      },
+      "tools_parse_url": {
+        "summary": "Nhận diện liên kết chia sẻ",
+        "description": "Xác định một liên kết trỏ tới đâu mà không lấy gì cả: nền tảng, loại tài nguyên và id định danh nó. Đây là phần trích xuất id mà v4 công bố thành hàng chục route riêng biệt. Liên kết rút gọn không thể phân giải nếu không theo dõi chúng và được trả về kèm trạng thái cần mở rộng."
+      },
+      "tools_sign": {
+        "summary": "Ký URL API của nền tảng",
+        "description": "Tính các tham số chữ ký mà một URL API của nền tảng cần. Chỉ là tính toán thuần: không tốn danh tính và không lấy gì cả. User-Agent được băm vào chữ ký, nên hãy gửi request với đúng User-Agent mà response trả lại; TikTok còn kiểm tra TLS fingerprint có khớp với nó không."
+      },
+      "users_create": {
+        "summary": "Tạo tài khoản console",
+        "description": "Tạo một tài khoản console."
+      },
+      "users_delete": {
+        "summary": "Xoá tài khoản console",
+        "description": "Xoá một tài khoản console và thu hồi các phiên đăng nhập của nó."
+      },
+      "users_list": {
+        "summary": "Liệt kê tài khoản console",
+        "description": "Mọi tài khoản console."
+      },
+      "users_update": {
+        "summary": "Đổi vai trò hoặc đặt lại mật khẩu",
+        "description": "Việc đặt lại mật khẩu mà quản trị viên thực hiện cho người khác."
+      },
+      "watchlist_create": {
+        "summary": "Theo dõi một đối tượng",
+        "description": "Bắt đầu thu thập một tác giả hoặc bài đăng theo lịch."
+      },
+      "watchlist_delete": {
+        "summary": "Ngừng theo dõi một đối tượng",
+        "description": "Ngừng thu thập đối tượng này."
+      },
+      "watchlist_list": {
+        "summary": "Liệt kê các đối tượng đang theo dõi",
+        "description": "Mọi đối tượng mà instance này thu thập theo bộ hẹn giờ, đối tượng đến hạn sớm nhất trước."
+      },
+      "watchlist_pause": {
+        "summary": "Tạm dừng mọi đối tượng đang theo dõi",
+        "description": "Dừng mọi việc thu thập theo lịch mà không mất danh sách."
+      },
+      "watchlist_update": {
+        "summary": "Thay đổi hoặc tạm dừng một đối tượng đang theo dõi",
+        "description": "Thay đổi khoảng thời gian, độ sâu trang, hoặc có chạy hay không."
+      },
+      "related_posts": {
+        "summary": "Bài đăng được đề xuất bên cạnh một bài đăng",
+        "description": "Các bài đăng mà trình phát của chính nền tảng liệt kê bên cạnh một bài đăng, trả về thành một đợt. Đây là đề xuất: cùng một lời gọi có thể trả lời khác vào lúc sau, và một id không ứng với bài đăng nào vẫn nhận lại một đợt."
+      },
+      "music_detail": {
+        "summary": "Một âm thanh",
+        "description": "Một âm thanh được dùng trong bài đăng: tiêu đề, tác giả, độ dài, audio và ảnh bìa, cùng số bài đăng sử dụng nó, nó có phải là âm thanh gốc của bài đăng không, và ai đã đăng nó. Douyin và TikTok."
+      },
+      "music_posts": {
+        "summary": "Bài đăng dùng một âm thanh",
+        "description": "Một trang các bài đăng được tạo với một âm thanh. Danh tính khách phân trang được trên cả hai nền tảng. Douyin và TikTok."
+      },
+      "hashtag_detail": {
+        "summary": "Một hashtag",
+        "description": "Trang của một hashtag: tên, ảnh bìa và các số đếm, cùng id dùng để liệt kê bài đăng của nó. Theo liên kết hoặc id trên cả hai nền tảng, và theo tên trên TikTok."
+      },
+      "hashtag_posts": {
+        "summary": "Bài đăng thuộc một hashtag",
+        "description": "Một trang các bài đăng thuộc một hashtag, theo id số của nó. TikTok; Douyin không trả về gì cho danh tính khách ở đây và chưa được hỗ trợ."
+      },
+      "search_posts": {
+        "summary": "Tìm bài đăng",
+        "description": "Một trang các bài đăng tìm được theo từ khoá. TikTok cho danh tính khách một trang đầu ít kết quả và cần danh tính đã đăng nhập cho mọi trang sau; Douyin từ chối tìm kiếm với danh tính khách và chưa được hỗ trợ."
+      },
+      "search_authors": {
+        "summary": "Tìm tài khoản",
+        "description": "Một trang các tài khoản tìm được theo từ khoá, mỗi tài khoản kèm id mà các endpoint tác giả nhận. TikTok chỉ trả lời trang đầu tiên cho danh tính khách."
+      },
+      "author_mixes": {
+        "summary": "Series của một tác giả",
+        "description": "Một trang các series mà một tác giả đã đăng - mix của Douyin, playlist của TikTok - mỗi series kèm mix_id mà /mix/posts nhận."
+      },
+      "live_room": {
+        "summary": "Một phòng live",
+        "description": "Một phòng live: có đang phát sóng không, tiêu đề, ảnh bìa và người phát sóng, và khi đang live thì có số người xem và các URL pull, mỗi giao thức và chất lượng một URL. Truy vấn bằng liên kết của phòng, bằng những gì liên kết mang theo, hoặc trên Douyin và TikTok bằng live_id riêng của buổi phát sóng, thứ mà liên kết chia sẻ từ ứng dụng Douyin cũng mang theo. Endpoint này đọc một phòng và không ghi lại gì."
+      },
+      "live_ranking": {
+        "summary": "Bảng xếp hạng khán giả của phòng live",
+        "description": "Bảng xếp hạng khán giả của một buổi phát sóng, theo live_id mà /live trả về: tối đa 200 người xem, cao nhất trước, theo thứ tự trang của chính phòng đó liệt kê, không có điểm số vì danh tính khách không được biết. Chỉ Douyin. Người xem chọn không hiển thị sẽ là một vị trí không có tác giả."
+      },
+      "live_status": {
+        "summary": "Các phòng live có đang phát sóng không",
+        "description": "Từng buổi phát sóng trong tối đa 100 buổi có còn đang phát không, theo live_id mà /live trả về, trong một lời gọi: mỗi buổi một is_live, theo thứ tự đã hỏi. Douyin và TikTok. Buổi phát sóng đã kết thúc và id chưa từng là buổi phát sóng nào đều trả về false."
+      },
+      "trending": {
+        "summary": "Mọi người đang tìm kiếm gì",
+        "description": "Toàn bộ một bảng xu hướng: các cụm từ mọi người đang tìm kiếm, được xếp hạng, kèm độ hot và trang riêng của nền tảng cho từng cụm. Bốn bảng của Douyin."
+      }
+    },
+    "param": {
+      "action": "Chỉ hành động này, chẳng hạn `settings.update`.",
+      "api_keys_update.key_id": "Key cần thay đổi.",
+      "audit_list.before_id": "Dùng cùng `before`: id của mục cuối cùng đã hiển thị. Các mục có cùng timestamp và xếp sau nó sẽ được bao gồm, nên ranh giới giữa các trang không làm sót mục nào.",
+      "audit_list.user_id": "Chỉ những gì tài khoản console này đã làm.",
+      "authenticated": "Chỉ danh tính đã đăng nhập (true), hoặc chỉ danh tính khách (false).",
+      "author_uid": "Chỉ bài đăng của tác giả này.",
+      "availability": "Chỉ bài đăng có trạng thái upstream này.",
+      "aweme_id": "Id bài đăng, thay cho url. Cung cấp đúng một trong hai.",
+      "before": "Chỉ các mục cũ hơn timestamp này. Dùng nó để phân trang.",
+      "collection": "Chỉ bài đăng trong bộ sưu tập này, theo id. Khác với mọi bộ lọc khác ở đây, bộ lọc này không phải thuộc tính của bài đăng: có người đã đưa chúng vào bộ sưu tập.",
+      "collection_id": "Bộ sưu tập cần thao tác.",
+      "comment_id": "Bình luận cha có các phản hồi bạn muốn lấy. Id lấy từ endpoint bình luận.",
+      "confirm": "Bắt buộc với các cài đặt được đánh dấu là gây gián đoạn.",
+      "content_id": "Id bài đăng.",
+      "count": "Số mục mỗi trang. Mức trần tuỳ nền tảng: Douyin trả tối đa 50, TikTok từ chối nếu quá 35. Vượt mức này sẽ trả về 400 kèm giá trị tối đa, bị từ chối thay vì rút ngắn.",
+      "cursor": "Cursor không trong suốt từ trang trước; bỏ trống với trang đầu tiên.",
+      "download_id": "Id tải xuống được trả về khi bắt đầu tải.",
+      "downloads_list.q": "Chuỗi con của tiêu đề hoặc tác giả bài đăng, như kho lưu trữ đang lưu, hoặc của content id. So khớp theo chuỗi con thay vì theo từ, nên hoạt động như nhau với tiếng Trung và tiếng Anh.",
+      "duration_bucket": "Chỉ bài đăng thuộc nhóm độ dài này.",
+      "enabled": "Chỉ các mục đang bật, hoặc chỉ các mục đã tạm dừng.",
+      "endpoint": "Chỉ endpoint này.",
+      "entry_id": "Id mục theo dõi.",
+      "explain": "Trả về request đúng như khi được gửi đi - URL đã ký, các header và cookie jar của danh tính - để có thể phát lại bên ngoài instance này. Câu trả lời chứa thông tin xác thực, nên cần `identity:manage` và vai trò vận hành, được ghi vào log kiểm toán, và bị loại khỏi kết quả tác vụ đã lưu đối với bất kỳ ai đọc mà không có phạm vi quyền đó. Ngầm bật `refresh`: giải thích một câu trả lời từ cache sẽ mô tả một lần gọi mà request này không thực hiện.",
+      "hashtag_detail.name": "Chỉ TikTok: tên hashtag, có hoặc không có '#', thay cho url và hashtag_id. Douyin chỉ tra hashtag theo id.",
+      "hashtag_id": "Id số của hashtag, thay cho url: con số ở cuối liên kết hashtag Douyin, hoặc hashtag_id mà /hashtag trả về.",
+      "healthy_only": "Chỉ liệt kê các Proxy đã vượt qua lần kiểm tra gần nhất.",
+      "hours": "Khoảng thời gian tính ngược về trước.",
+      "identities_list.identity_id": "Chỉ danh tính này, dù đã ngừng sử dụng hay chưa.",
+      "identity": "Gửi request bằng danh tính này và không danh tính nào khác, theo id. Dành cho nội dung chỉ tài khoản đó xem được, chẳng hạn bài đăng riêng tư của bạn, lấy bằng cookie jar bạn nhập từ trình duyệt của mình. Yêu cầu identity:manage; request không bao giờ được phục vụ bằng danh tính khác và không bao giờ lấy từ cache response.",
+      "identity_id": "Danh tính cần thao tác.",
+      "include_raw": "Trả về thêm payload nguyên bản của nền tảng bên cạnh bản ghi đã chuẩn hoá.",
+      "include_retired": "Liệt kê cả các danh tính đã ngừng sử dụng. Chúng được giữ 90 ngày để thống kê và không giữ Cookie nào.",
+      "key": "Cài đặt cần thao tác, như endpoint danh sách hiển thị.",
+      "key_id": "Key cần thu hồi.",
+      "keyword": "Nội dung cần tìm, như khi bạn gõ vào ô tìm kiếm của nền tảng.",
+      "kind": "Chỉ các mục thuộc loại này.",
+      "live_id": "Id riêng của buổi phát sóng, thay cho url và room_id - live_id có trong câu trả lời về phòng, hoặc con số trong liên kết chia sẻ từ ứng dụng Douyin.",
+      "live_ranking.live_id": "Buổi phát sóng: live_id có trong câu trả lời của /live khi phòng đang live.",
+      "live_ids": "Các buổi phát sóng cần kiểm tra, phân tách bằng dấu phẩy: giá trị live_id từ /live, tối đa 100 mỗi lần.",
+      "lang": "Ngôn ngữ của văn bản dành cho người đọc trong response. Một trong en hoặc zh; giá trị khác sẽ dùng en.",
+      "limit": "Số dòng tối đa trả về.",
+      "mine_only": "Chỉ liệt kê các key bạn đã tạo, thay vì của mọi người.",
+      "minutes": "Khoảng thời gian tính ngược về trước. Các dòng cũ hơn thời hạn lưu giữ của Log đã bị xoá.",
+      "mix_id": "Danh sách phát cần đọc: mix_id mà /user/mixes trả về. Bài đăng cũng mang giá trị này, là mix_info trên Douyin và playlistId trên TikTok.",
+      "music_id": "Id âm thanh, thay cho url: music_id trong khối music của bài đăng, hoặc con số ở cuối liên kết âm thanh. Cung cấp đúng một trong hai.",
+      "name": "Tên tệp, đúng như bản ghi tải xuống liệt kê.",
+      "offset": "Số dòng bỏ qua.",
+      "on_disk": "True với các lượt tải xuống có tệp vẫn đang được lưu.",
+      "outcome": "Chỉ các kết quả này. Lặp lại tham số để cho phép nhiều giá trị.",
+      "pinned": "Chỉ các lượt tải xuống đã ghim, hoặc chỉ các lượt chưa ghim.",
+      "platform": "Nền tảng mà request hướng tới: douyin hoặc tiktok. Phải khớp với liên kết bạn truyền vào. Không phải endpoint nào cũng có trên mọi nền tảng.",
+      "proxy": "Gửi request upstream qua Proxy này, dưới dạng URL đầy đủ như http://host:port. Bị từ chối trừ khi quản trị viên đã bật security.request_proxy.",
+      "proxy_id": "Proxy cần thao tác.",
+      "q": "Chuỗi con của tiêu đề hoặc mô tả. So khớp theo chuỗi con thay vì theo từ, nên hoạt động như nhau với tiếng Trung và tiếng Anh.",
+      "refresh": "Bỏ qua mọi câu trả lời đang có trong cache hoặc đang xử lý và gửi lại request. Có hai thứ khiến một request lặp lại trả về câu trả lời cũ - instance này gộp vào một tác vụ giống hệt đang chạy hoặc vừa xong, và nó cache phần body đã định dạng - tham số này tắt cả hai. Câu trả lời mới vẫn được cache. Việc này tốn một danh tính và một request upstream, nên dùng để kiểm tra xem có gì thay đổi chứ không dùng cho mọi lần gọi. Thời gian sống của câu trả lời trong cache tuỳ thuộc vào nội dung được yêu cầu và được đặt trong console: cache.content_ttl cho một bài đăng (mặc định 30 phút), cache.author_ttl cho một hồ sơ (15 phút), cache.list_ttl cho mọi thứ có phân trang (5 phút). Các mục tự hết hạn và Redis bị giới hạn dưới mức giới hạn của container, loại bỏ các key có hạn ít được dùng gần đây nhất trước khi đầy, nên cache không thể tăng vô hạn.",
+      "request_id": "Chỉ request có id này.",
+      "request_log.identity_id": "Chỉ các request thực hiện bằng danh tính này.",
+      "request_log.proxy_id": "Chỉ các request đi qua Proxy này.",
+      "room_id": "Phòng, thay cho url: con số trong liên kết live.douyin.com, hoặc trên TikTok là @handle của tài khoản đang phát sóng.",
+      "rotation": "Chỉ danh tính được xoay vòng cấp cho mọi endpoint (rotating), chỉ cho request chỉ định chúng (reserved), hoặc cho một danh sách endpoint (limited).",
+      "sec_user_id": "Id ổn định của tác giả, thay cho url. Trên TikTok đây là secUid.",
+      "session_ref": "Digest của phiên đăng nhập lấy từ endpoint danh sách.",
+      "source": "Chỉ danh tính được tạo, hoặc chỉ danh tính được nhập.",
+      "state": "Chỉ các mục ở trạng thái này.",
+      "step": "Độ rộng mỗi khoảng, tính bằng giây.",
+      "stored": "True với các bài đăng có media đang được instance này lưu giữ, false với phần còn lại. Giống `collection`, tham số này mô tả những gì đã được giữ lại chứ không mô tả bài đăng.",
+      "tag": "Chỉ bài đăng mang tag này.",
+      "task_id": "Task id được trả về khi gửi công việc.",
+      "timeout": "Số giây giữ stream mở trước khi đóng.",
+      "transcription_id": "Id bản chuyển giọng nói thành văn bản được trả về khi bắt đầu.",
+      "transcriptions_list.q": "Chuỗi con của bản chép lời, của tiêu đề bài đăng như kho lưu trữ đang lưu, hoặc của content id. So khớp theo chuỗi con thay vì theo từ, nên hoạt động như nhau với tiếng Trung và tiếng Anh.",
+      "trending.board": "Bảng nào: hot (mặc định), entertainment, society hoặc challenge.",
+      "url": "Liên kết tới tài nguyên. Chấp nhận cả văn bản có chứa liên kết, nên có thể gửi nguyên nội dung clipboard từ ứng dụng mà không cần sửa.",
+      "user_id": "Tài khoản console cần thao tác.",
+      "wait": "Giữ kết nối cho đến khi tác vụ xong, tối đa bấy nhiêu giây - đây là cách biến lời gọi thành đồng bộ. Xong kịp thì trả về 200 kèm kết quả; chưa xong thì trả về 202 kèm task id và `state: running`, đây không phải lỗi và không mất gì. Vượt mức trần của instance, hiển thị là `maximum`, sẽ là 400, bị từ chối thay vì rút ngắn. Bỏ trống hoặc 0 trả về 202 ngay. Xem phần mô tả ở đầu tài liệu này.",
+      "serves": "Chỉ danh tính mà cơ chế xoay vòng có thể cấp cho endpoint này, chẳng hạn `douyin.author_posts`: những danh tính đang xoay vòng bình thường và những danh tính giới hạn trong một danh sách có endpoint này. Danh tính reserved không bao giờ khớp, và danh tính khách cũng không khớp với endpoint cần đăng nhập ngay từ trang đầu tiên.",
+      "ready": "Chỉ danh tính mà bộ lập lịch sẽ cấp ngay lúc này: active, hoặc degraded làm phương án dự phòng. Dùng cùng `serves`: các danh tính mà thẻ độ phủ tính là có thể phục vụ endpoint đó."
+    },
+    "field": {
+      "ApiKeyCreate": {
+        "expires_at": "Thời điểm key ngừng hoạt động. Phải ở tương lai; null là không bao giờ hết hạn.",
+        "name": "Key dùng để làm gì. Hiển thị trong danh sách và trong log kiểm toán.",
+        "rate_limit": "Số request mỗi phút. Null nghĩa là dùng mặc định của instance. Chỉ để chống lạm dụng - dự án này không tính phí.",
+        "scopes": "Những gì key được phép làm. Không thể cấp cho key một phạm vi quyền mà người tạo không có, nên giới hạn này bị chặn bởi phạm vi quyền của chính bạn."
+      },
+      "ApiKeyUpdate": {
+        "name": "Đổi tên key. Hiển thị trong danh sách và trong log kiểm toán.",
+        "scopes": "Thay thế những gì key được phép làm bằng đúng danh sách này. Bị chặn bởi phạm vi quyền của chính bạn, như khi tạo key."
+      },
+      "ArchiveDelete": {
+        "items": "Các bài đăng cần thao tác. Vượt quá giới hạn này thì hãy gọi hai lần thay vì giữ một transaction mở trên toàn bộ kho lưu trữ.",
+        "media": "Xoá luôn các tệp media đã lưu. Mặc định là true vì đó là ý nghĩa của \"xoá cái này\" khi thứ trên màn hình là một video trên ổ đĩa; false giữ lại tệp và chỉ xoá bản ghi."
+      },
+      "BackfillRequest": {
+        "author_id": "Id ổn định của tác giả - `sec_user_id` trên Douyin, `secUid` trên TikTok - chứ không phải handle, vì người dùng có thể sửa handle.",
+        "pages": "Số trang bài đăng của họ cần duyệt qua. Mỗi trang là một request upstream.",
+        "platform": "Nền tảng của tác giả."
+      },
+      "BackupRequest": {
+        "include_identities": "Bao gồm kho danh tính và các cookie jar của nó. Mặc định tắt: mỗi danh tính gắn với một exit và một fingerprint, nên khôi phục nó lên máy khác sẽ làm sống lại một thông tin xác thực không được phép dùng từ địa chỉ mới."
+      },
+      "BatchItem": {
+        "include_raw": "Trả về thêm response chưa phân tích của nền tảng cho mục này.",
+        "url": "Một liên kết, ở bất kỳ dạng nào mà `/parse` chấp nhận."
+      },
+      "BatchParseRequest": {
+        "text": "Liên kết, id bài đăng, hoặc toàn bộ nội dung dán từ bảng chia sẻ, mỗi mục một dòng. Dòng trống và mục trùng lặp bị loại bỏ."
+      },
+      "BatchRequest": {
+        "callback_url": "Nơi POST từng kết quả khi nó hoàn tất. Chỉ các host trong allowlist.",
+        "items": "Các liên kết cần gửi. Mỗi liên kết thành một tác vụ riêng với id riêng và kết cục riêng, nên một liên kết hỏng không thể biến cả request thành một lỗi duy nhất."
+      },
+      "CollectionCreate": {
+        "name": "Tên gọi. Là duy nhất, không phân biệt hoa thường, do cơ sở dữ liệu đảm bảo.",
+        "note": "Văn bản tự do, để bạn tự dùng."
+      },
+      "CollectionUpdate": {
+        "name": "Đổi tên. Bỏ hẳn trường này để giữ nguyên tên.",
+        "note": "Thay ghi chú. Bỏ trường này thì giữ nguyên; gửi null thì xoá - hai trường hợp được phân biệt, nên không có gì bị xoá khi không ai nhắc tới."
+      },
+      "ContentRef": {
+        "content_id": "`aweme_id` hoặc giá trị tương đương trên TikTok. Là chuỗi, không bao giờ là số nguyên: id 19 chữ số vượt quá phạm vi an toàn của JavaScript và JSON parser sẽ làm tròn nó.",
+        "platform": "Nền tảng của bài đăng."
+      },
+      "ContentSelection": {
+        "items": "Các bài đăng cần thao tác. Vượt quá giới hạn này thì hãy gọi hai lần thay vì giữ một transaction mở trên toàn bộ kho lưu trữ."
+      },
+      "DecodeRequest": {
+        "parameter": "Giá trị này thuộc tham số nào, khi hình dạng của nó không rõ ràng.",
+        "user_agent": "Một User-Agent ứng viên, để so với User-Agent đã được ký.",
+        "value": "Một URL đã ký, một query string, một cặp `name=value`, hoặc riêng giá trị của một tham số."
+      },
+      "DedupeRequest": {
+        "dry_run": "Báo cáo những gì sẽ bị xoá mà không xoá gì cả."
+      },
+      "DiagnoseRequest": {
+        "include_smoke_test": "Chạy bước end-to-end, bước này lấy một liên kết công khai cố định và do đó tốn một danh tính. Bỏ qua bước này thì toàn bộ quá trình chẩn đoán chỉ diễn ra cục bộ.",
+        "platform": "Nền tảng mà bước end-to-end lấy dữ liệu. Nếu bỏ trống, hệ thống chọn nền tảng mà instance này phục vụ được: nền tảng có nhiều danh tính active đang xoay vòng nhất, hoặc Douyin nếu instance không có danh tính nào."
+      },
+      "DownloadRequest": {
+        "content_id": "Id bài đăng, như kho lưu trữ đang lưu. Là chuỗi, không bao giờ là số nguyên: id 19 chữ số vượt quá phạm vi an toàn của JavaScript.",
+        "platform": "Nền tảng của bài đăng. Được suy ra từ `url` khi có.",
+        "skip_existing": "Trả về lượt tải xuống đã có thay vì lấy lại bài đăng, khi instance này đã lưu media của nó. Đúng thứ cần khi chạy lại một feed: ba bài đăng mới và bốn mươi bài đã có trên ổ đĩa.",
+        "url": "Một liên kết chia sẻ, hoặc văn bản chia sẻ có chứa liên kết. Chỉ id bài đăng lấy được từ đó được sử dụng; không có gì ở đây quyết định host nào sẽ được liên hệ."
+      },
+      "TranscriptionRequest": {
+        "download_id": "UUID của lượt tải xuống chứa video nguồn.",
+        "normalize": "Áp dụng chuẩn hoá ngược văn bản tiếng Trung theo ngữ cảnh cho số, ngày tháng, số tiền và các biểu thức tương tự.",
+        "refresh": "Tạo bản chuyển giọng nói thành văn bản mới thay vì dùng lại bản đã hoàn tất trùng khớp."
+      },
+      "TranscriptionDeleteRequest": {
+        "ids": "Các id chuyển giọng nói thành văn bản đã kết thúc cần xoá trong một thao tác nguyên tử."
+      },
+      "DtkError": {
+        "code": "Định danh ổn định, máy đọc được. Không bao giờ được dịch.",
+        "details": "Lỗi liên quan đến cái gì, theo tên - trường bị lỗi, endpoint từ chối, id không tìm thấy. Cấu trúc thay đổi theo mã lỗi; không bao giờ chứa thông tin xác thực.",
+        "message": "Câu dành cho người đọc, hiển thị theo ngôn ngữ của bên gọi.",
+        "retry_after": "Số giây cần chờ, khi lỗi là loại sẽ tự hết.",
+        "retryable": "Gửi lại cùng request có thể thành công hay không. False với mọi lỗi nằm ở chính request, để agent đọc trường này không thử lại một URL sẽ không bao giờ hoạt động."
+      },
+      "DtkResponse": {
+        "data": "Payload của endpoint.",
+        "error": "Điều gì đã sai, hoặc null. Có mặt ở mọi lỗi.",
+        "meta": "Thông tin về lời gọi chứ không phải kết quả: request id để trích dẫn trong báo cáo lỗi, câu trả lời có lấy từ cache không, mất bao lâu, và cursor phân trang nếu có.",
+        "success": "False bất cứ khi nào `error` được đặt, và không bao giờ false trong trường hợp khác."
+      },
+      "IdentityBundle": {
+        "dry_run": "Báo cáo nội dung tệp mà không lưu gì cả.",
+        "identities": "Mảng `identities` từ tài liệu xuất, giữ nguyên.",
+        "proxy_id": "Gắn mọi danh tính được nhập vào exit này.",
+        "version": "Phiên bản định dạng của tài liệu xuất. Được kiểm tra chứ không mặc nhiên tin tưởng: tệp từ bản build mới hơn có thể mang các trường mà bản này sẽ lặng lẽ bỏ qua."
+      },
+      "IdentityExport": {
+        "identity_ids": "Các danh tính cần xuất. Tài liệu chứa đầy đủ mọi cookie jar, nên hãy coi nó như một tệp thông tin xác thực."
+      },
+      "IdentityImport": {
+        "cookies": "Cookie jar, ở bất kỳ dạng nào người dùng thực sự có: một header `Cookie:`, JSON từ DevTools, một tệp cookies.txt, hoặc các cặp `name=value`. Định dạng được tự động nhận diện chứ không cần khai báo.",
+        "dry_run": "Báo cáo những gì đã hiểu được mà không lưu gì cả. Một cookie jar gõ sai dễ phát hiện hơn nhiều so với gỡ lỗi.",
+        "language": "`navigator.language` của trình duyệt đó, ví dụ `zh-CN`.",
+        "platform": "Nền tảng mà cookie jar thuộc về.",
+        "proxy_id": "Chỉ gửi bằng danh tính này qua exit này. Nếu bỏ trống, danh tính đi ra trực tiếp từ server này, vĩnh viễn: exit của một danh tính được cố định khi nó được lưu.",
+        "reserved": "Lưu ngoài vòng xoay, chỉ dành cho các request chỉ định nó bằng identity=. Tương đương một danh sách rỗng trong rotation, được đặt trước khi cơ chế xoay vòng kịp cấp nó dù chỉ một lần.",
+        "timezone": "Múi giờ IANA của trình duyệt đó, ví dụ `Asia/Shanghai`. Nên khớp với exit.",
+        "user_agent": "User-Agent của trình duyệt chứa cookie jar. Cả hai nền tảng đều băm nó vào chữ ký, nên một cookie jar gửi dưới User-Agent khác là mâu thuẫn mà họ phát hiện được.",
+        "note": "Ghi chú lưu kèm, chẳng hạn tài khoản mà nó đăng nhập. Một dòng, tối đa 200 ký tự sau khi cắt khoảng trắng."
+      },
+      "IdentityRequest": {
+        "platform": "Nền tảng cần tạo phiên khách.",
+        "proxy": "Tạo phía sau egress này, để cookie jar khớp với địa chỉ bạn sẽ dùng nó."
+      },
+      "LoginRequest": {
+        "password": "Mật khẩu của tài khoản. Nhập sai sẽ bị giới hạn tần suất theo từng tài khoản và từng địa chỉ.",
+        "username": "Tài khoản console."
+      },
+      "MintRequest": {
+        "count": "Số lượng cần tạo. Mỗi danh tính điều khiển một trình duyệt headless thật truy cập nền tảng, nên mất vài chục giây cho mỗi danh tính.",
+        "platform": "Nền tảng của các danh tính mới.",
+        "proxy_id": "Tạo phía sau exit này và gắn các danh tính vào nó. Một danh tính được tạo từ một địa chỉ và phải tiếp tục dùng địa chỉ đó. Nếu bỏ trống, mỗi danh tính lấy một Proxy khoẻ chưa gắn với danh tính nào, và chỉ tạo trực tiếp khi hoàn toàn không có Proxy nào được cấu hình."
+      },
+      "NotificationTest": {
+        "channel": "Kênh đã cấu hình dùng để gửi thử. Nếu bỏ trống, gửi qua mọi kênh đã cấu hình."
+      },
+      "ParseRequest": {
+        "callback_url": "Nơi POST kết quả khi tác vụ hoàn tất, thay vì poll. Host phải nằm trong `security.url_allowlist` của người vận hành.",
+        "include_raw": "Trả về thêm response gốc chưa phân tích của nền tảng. Rất lớn - một bài đăng có thể lên tới hàng trăm kilobyte - nên mặc định tắt trừ khi được yêu cầu.",
+        "url": "Một liên kết chia sẻ, một URL bài đăng trần, hoặc toàn bộ văn bản clipboard mà ứng dụng nền tảng tạo ra với liên kết nằm lẫn bên trong. Liên kết rút gọn sẽ được theo dõi tới đích."
+      },
+      "PasswordChange": {
+        "current_password": "Mật khẩu đang dùng. Vẫn được kiểm tra kể cả khi quản trị viên đổi mật khẩu của chính mình.",
+        "new_password": "Mật khẩu thay thế. Mọi phiên đăng nhập khác của tài khoản này sẽ bị đăng xuất."
+      },
+      "RotationRequest": {
+        "endpoints": "Các endpoint mà cơ chế xoay vòng có thể cấp danh tính này. null cho tất cả, là mặc định của mọi danh tính; danh sách rỗng cho không endpoint nào, nên chỉ request chỉ định danh tính bằng `identity=` mới dùng nó; hoặc tên endpoint như `douyin.author_posts`. Bắt buộc, để việc bỏ trống không bị hiểu là gỡ bỏ giới hạn."
+      },
+      "PinRequest": {
+        "pinned": "True miễn vĩnh viễn lượt tải xuống này khỏi việc dọn dẹp theo dung lượng; false đưa nó trở lại phạm vi dọn dẹp."
+      },
+      "ProxyCreate": {
+        "country": "Mã quốc gia ISO của exit. Dùng để gán locale nhất quán cho danh tính được tạo phía sau nó; được đo ở lần kiểm tra đầu tiên nếu bỏ trống.",
+        "label": "Tên hiển thị trong console.",
+        "timezone": "Múi giờ IANA của exit, cùng lý do như `country`.",
+        "url": "Exit, dạng `scheme://user:pass@host:port`. Được lưu mã hoá và không bao giờ trả về đầy đủ."
+      },
+      "ProxyImport": {
+        "label": "Áp dụng cho mọi Proxy trong nội dung dán, được đánh số khi có nhiều hơn một.",
+        "text": "Các Proxy, mỗi dòng một cái, ở bất kỳ dạng phổ biến nào - `host:port:user:pass`, `user:pass@host:port`, hoặc URL đầy đủ."
+      },
+      "ProxyUpdate": {
+        "country": "Sửa quốc gia.",
+        "healthy": "Ghi đè kết luận của lần kiểm tra gần nhất. Dành cho exit bạn biết là ổn nhưng không vượt qua kiểm tra, hoặc ngược lại.",
+        "label": "Đổi tên.",
+        "timezone": "Sửa múi giờ.",
+        "url": "Thay địa chỉ exit."
+      },
+      "RecheckRequest": {
+        "limit": "Số bài đăng cần kiểm tra. Mỗi bài là một request thật qua kho danh tính, nên số lượng mỗi đợt được giới hạn ở đây thay vì để bên gọi quyết định.",
+        "older_than_days": "Chỉ kiểm tra lại các bài đăng được thấy lần cuối cách đây ít nhất bấy nhiêu ngày."
+      },
+      "RestoreRequest": {
+        "confirm": "Bắt buộc. Khôi phục sẽ chèn người dùng, API key và cài đặt đã lưu trữ vào một instance đang chạy và không thể hoàn tác từ console.",
+        "path": "Tên tệp mà danh sách Backup trả về - một tên, không bao giờ là đường dẫn. Server ghép nó vào thư mục Backup, nên bất cứ giá trị nào chứa thư mục sẽ bị từ chối thay vì được phân giải."
+      },
+      "RetireRequest": {
+        "reason": "Được ghi vào dòng thời gian của danh tính, để người đọc sau biết vì sao nó bị ngừng sử dụng."
+      },
+      "RetryRequest": {
+        "download_id": "Lượt tải xuống cần bắt đầu lại, lấy từ danh sách tải xuống."
+      },
+      "SettingUpdate": {
+        "confirm": "Bắt buộc với cài đặt được đánh dấu SENSITIVE. Mở rộng URL allowlist hay bật Proxy tải xuống không được phép là một cú nhấp nhầm.",
+        "value": "Giá trị mới, đúng kiểu mà cài đặt khai báo. Chuỗi ở chỗ cần số sẽ bị từ chối thay vì bị ép kiểu."
+      },
+      "SetupInit": {
+        "password": "Mật khẩu cho tài khoản đó. Được lưu dạng hash và không bao giờ trả về.",
+        "token": "Setup Token mà instance này in ra Log ở lần khởi động đầu tiên. Chỉ dùng được một lần và không bao giờ được cấp lại.",
+        "username": "Tên đăng nhập cho quản trị viên đầu tiên. Chữ cái, chữ số, dấu chấm, gạch ngang, gạch dưới."
+      },
+      "SignRequest": {
+        "cookies": "Cookie jar sẽ gửi kèm request, ở bất kỳ định dạng dán nào. Chữ ký riêng của Douyin được tính trên visitor id bên trong nó, nên thiếu nó thì không thể tạo các header chữ ký.",
+        "ms_token": "Token phiên TikTok cần niêm phong vào chữ ký.",
+        "platform": "Ký bằng thuật toán của nền tảng nào.",
+        "url": "URL API cần ký, bao gồm cả query.",
+        "user_agent": "User-Agent sẽ dùng để gửi request."
+      },
+      "UserCreate": {
+        "password": "Mật khẩu ban đầu của họ. Được lưu dạng hash và không bao giờ trả về.",
+        "role": "Những gì tài khoản được phép làm. Bạn không thể tạo tài khoản có vai trò cao hơn vai trò của mình.",
+        "username": "Chữ cái, chữ số, dấu chấm, gạch ngang và gạch dưới. Là duy nhất và không thể đổi tên."
+      },
+      "UserUpdate": {
+        "password": "Đặt mật khẩu mới, đăng xuất mọi phiên đăng nhập của tài khoản đó.",
+        "role": "Thay đổi những gì tài khoản được phép làm. Không thể hạ cấp quản trị viên cuối cùng."
+      },
+      "WatchCreate": {
+        "interval_seconds": "Tần suất chạy. Bỏ trống nghĩa là `watchlist.default_interval_seconds`. Giá trị dưới `watchlist.min_interval_seconds` bị từ chối thay vì lặng lẽ nâng lên một con số bạn không yêu cầu.",
+        "kind": "`author` để theo dõi bài đăng mới của một người, `content` để theo dõi các bộ đếm của một bài đăng.",
+        "label": "Tên hiển thị trong console. Được điền từ lần chạy thành công đầu tiên nếu bỏ trống, nên dán một id trần là được.",
+        "pages": "Số trang bài đăng của tác giả mà mỗi lần chạy duyệt qua. Một là mặc định hữu ích: danh sách theo dõi là để xem cái mới, còn lưu toàn bộ lịch sử là việc khác.",
+        "platform": "Nền tảng của đối tượng.",
+        "target_id": "`sec_user_id` hoặc `aweme_id`, theo cách nền tảng gọi."
+      },
+      "WatchUpdate": {
+        "enabled": "Tạm dừng hoặc chạy lại. Mục đã tạm dừng vẫn giữ lịch sử.",
+        "interval_seconds": "Thay đổi tần suất chạy. Cùng mức sàn như khi tạo.",
+        "label": "Đổi tên trong console. Gửi null hoặc chuỗi rỗng để xoá, và lần chạy thành công tiếp theo sẽ điền lại từ nền tảng; bỏ trường này để giữ tên hiện tại.",
+        "pages": "Thay đổi số trang mỗi lần chạy duyệt qua."
+      },
+      "IdentityUpdate": {
+        "note": "Ghi chú, hoặc null để xoá. Một dòng, tối đa 200 ký tự sau khi cắt khoảng trắng; để trống cũng xoá. Bắt buộc, để body rỗng không bị hiểu là xoá ghi chú."
+      }
+    },
+    "response": {
+      "200": "Kết quả.",
+      "201": "Đã tạo. `data` là tài nguyên mới.",
+      "202": "Đã chấp nhận và đưa vào hàng đợi. `data.task_id` là tác vụ cần poll.",
+      "400": "Request bị từ chối. `error.code` cho biết lý do.",
+      "401": "Không có API key hoặc phiên đăng nhập, hoặc chúng không hợp lệ.",
+      "403": "Đã xác thực, nhưng thông tin xác thực này thiếu phạm vi quyền.",
+      "404": "Không có tài nguyên này, hoặc nền tảng cho biết nội dung đã không còn.",
+      "429": "Bị giới hạn tần suất. `error.retry_after` cho biết khi nào thử lại.",
+      "500": "Lỗi chưa được xử lý. `meta.request_id` giúp tìm lỗi trong Log.",
+      "502": "Nền tảng từ chối, giữ lại payload, hoặc đã thay đổi cấu trúc.",
+      "503": "Kho danh tính, hàng đợi hoặc một endpoint upstream không khả dụng.",
+      "error": "Request thất bại. Trường code ổn định và máy đọc được; trường message được bản địa hoá."
+    },
+    "security": {
+      "api_key": "Tạo một API key ở trang API keys của console, rồi gửi nó trong header này. Bearer authorization cũng dùng được.",
+      "session": "Được đặt khi đăng nhập vào console. Trình duyệt tự động gửi nó, vì vậy Try it out hoạt động ở đây khi bạn đã đăng nhập."
+    },
+    "envelope": "Mọi response đều có cấu trúc này, kể cả khi lỗi. `data` chứa payload riêng của endpoint và là null bất cứ khi nào `success` là false; `error.code` là định danh ổn định không bao giờ được dịch, còn `error.message` được hiển thị theo ngôn ngữ bạn yêu cầu."
+  },
+  "circuit": {
+    "reason": {
+      "risk_across_identities": "Kiểm soát rủi ro chặn {risk_rate}% trong {samples} request gần nhất, trên {identities} danh tính"
+    }
+  },
+  "diagnose": {
+    "reason": {
+      "components_unreachable": "không kết nối được: {components}",
+      "components_browser_rpc_down": "kết nối được postgres và redis; không kết nối được browser-rpc ({detail})",
+      "components_sidecar_down": "kết nối được postgres và redis; đã cấu hình nhưng không phản hồi: {components}",
+      "components_db_connections": "Khi tải cao, api và worker có thể mở {budget} kết nối cơ sở dữ liệu; Postgres chỉ chấp nhận {max_connections}",
+      "components_ok": "kết nối được tất cả thành phần",
+      "egress_unreachable": "không truy cập trực tiếp được tên miền nền tảng nào",
+      "egress_partial": "truy cập được {reachable} trên {total} tên miền nền tảng",
+      "egress_ok": "truy cập được tất cả tên miền nền tảng",
+      "proxies_no_session": "không có phiên cơ sở dữ liệu hoặc bộ mã hoá để đọc danh sách proxy",
+      "proxies_unreadable": "không đọc được danh sách proxy; xem bước kiểm tra thành phần",
+      "proxies_none": "chưa cấu hình proxy nào",
+      "proxies_all_failed": "không proxy nào trong {total} proxy đã cấu hình phản hồi",
+      "proxies_partial": "{working} trên {total} proxy phản hồi",
+      "proxies_ok": "cả {working} proxy đều phản hồi",
+      "pool_no_session": "không có phiên cơ sở dữ liệu",
+      "pool_unreadable": "không đọc được bảng danh tính; xem bước kiểm tra thành phần",
+      "pool_empty": "không có danh tính nào đang hoạt động",
+      "pool_below_minimum": "{active} danh tính đang hoạt động, thấp hơn mức tối thiểu {minimum}",
+      "pool_ok": "{active} danh tính đang hoạt động",
+      "signing_no_registry": "không có registry trình ký",
+      "signing_no_browser_rpc": "chưa cấu hình browser-rpc nên không có trình ký thứ hai để đối chiếu với thuật toán gốc",
+      "signing_mismatch": "chữ ký gốc không khớp với trình duyệt cho {platforms}",
+      "signing_native_failed": "trình ký gốc không ký được request thăm dò cho {platforms}: {error}",
+      "signing_reference_failed": "trình duyệt tham chiếu thất bại cho {platforms}, nên không có gì được đối chiếu: {error}",
+      "signing_build_drift": "trình duyệt ký {platforms} theo một bản build SDK của nền tảng khác với bản build mà trình ký gốc ghi vào: {drift}",
+      "signing_ok": "chữ ký gốc và chữ ký trình duyệt khớp nhau",
+      "smoke_not_configured": "chưa cấu hình link smoke test",
+      "smoke_failed": "lấy dữ liệu đầu cuối thất bại: {error}",
+      "smoke_ok": "lấy dữ liệu đầu cuối thành công",
+      "step_crashed": "chính bước kiểm tra bị lỗi: {error}",
+      "signing_not_comparable": "không thể đối chiếu chữ ký gốc và chữ ký trình duyệt cho {platforms}"
+    },
+    "action": {
+      "components_unreachable": "Hãy kiểm tra xem container postgres và redis có đang chạy không, và DTK_DATABASE_URL cùng DTK_REDIS_URL có trỏ tới chúng không.",
+      "components_browser_rpc_down": "Không thể tạo danh tính và không có trình ký dự phòng. Hãy khởi động container trình duyệt, hoặc nhập cookie thủ công và tiếp tục dùng trình ký gốc.",
+      "components_sidecar_down": "Tải xuống media hoặc chuyển giọng nói thành văn bản sẽ thất bại cho đến khi container phản hồi. Hãy khởi động compose profile của nó, hoặc bỏ đặt DTK_DOWNLOADER_URL hay DTK_TRANSCRIBER_URL nếu container đó không được dùng ở đây.",
+      "components_db_connections": "Request sẽ bắt đầu thất bại với lỗi \"too many clients already\" khi lưu lượng làm đầy các pool. Hãy giảm DTK_DB_POOL_SIZE và DTK_DB_MAX_OVERFLOW trong .env, hoặc tăng max_connections của Postgres - docker/compose.yml đặt giá trị này trên dòng lệnh postgres - rồi khởi động lại.",
+      "egress_unreachable": "Máy này không có đường truy cập khả dụng tới các nền tảng. Hãy kiểm tra DNS, tường lửa của máy chủ, và xem lưu lượng ra ngoài có cần proxy không.",
+      "egress_partial": "Request tới nền tảng không truy cập được sẽ hoàn toàn phụ thuộc vào một proxy đang hoạt động.",
+      "proxies_none": "Mọi danh tính sẽ dùng chung IP ra ngoài của máy này. Điều đó ổn khi mới dùng thử, nhưng có rủi ro bị liên kết khi kho danh tính hoạt động nhiều.",
+      "proxies_all_failed": "Hãy kiểm tra thông tin đăng nhập proxy và xem nhà cung cấp có còn cho phép IP của máy này không. Danh tính gắn với proxy đã chết không thể phục hồi.",
+      "proxies_partial": "Hãy ngừng sử dụng hoặc thay thế các proxy bị lỗi; danh tính của chúng sẽ tiếp tục thất bại cho đến khi bạn làm vậy.",
+      "pool_empty": "Hãy tạo danh tính hoặc nhập cookie jar. Cho đến khi kho có một danh tính dùng được, mọi request đều bị từ chối hoặc xếp hàng chờ.",
+      "pool_below_minimum": "Hãy tạo thêm danh tính, hoặc giảm pool.min_size nếu đây là chủ ý.",
+      "signing_no_browser_rpc": "Cấu hình DTK_BROWSER_RPC_URL để bật so sánh ngầm, giúp phát hiện thuật toán ký lỗi thời trước khi tỷ lệ rủi ro tăng lên.",
+      "signing_mismatch": "Thuật toán gốc đã lệch khỏi thuật toán của nền tảng. Các nền tảng đó hiện được ký qua browser-rpc; hãy mở issue kèm báo cáo này để thuật toán được cập nhật.",
+      "signing_build_drift": "Trình ký gốc vẫn tiếp tục phục vụ request, và cố ý không bị tắt vì lý do này: lần đo gần nhất, nền tảng vẫn chấp nhận chữ ký của bản build trước, và chuyển lưu lượng sang browser-rpc sẽ tốn nhiều hơn lợi ích thu được. Nhưng giờ mọi request đều ghi một bản build mà nền tảng không còn phát hành, và đó là một dấu hiệu dễ bị nhận ra. Hãy cập nhật dtk; nếu bản phát hành mới nhất vẫn ký theo bản build cũ, hãy mở issue kèm báo cáo này để các hằng số build được cập nhật lại.",
+      "signing_native_failed": "Trình ký gốc là trình ký phục vụ request. Cho đến khi được sửa, request trên các nền tảng này sẽ chuyển sang browser-rpc khi nó hoạt động và thất bại khi nó không hoạt động. Đây là lỗi trong bản port của dtk, không phải trong cấu hình của bạn: hãy mở issue kèm báo cáo này.",
+      "signing_reference_failed": "Điều này không nói lên gì về trình ký gốc, vốn không bị ảnh hưởng và vẫn phục vụ request: trình duyệt dùng để đối chiếu không tạo được chữ ký. Hãy đọc log của browser-rpc (./dtkctl logs --tail 200 browser-rpc) để tìm các dòng browser_rpc.sign, browser_rpc.warm và backend.cloak trong cùng phút đó. \"no longer on tiktok.com\" hoặc \"no longer on douyin.com\" nghĩa là trang khởi động không điều hướng được qua lối ra của nó (DTK_BROWSER_SIGN_PROXY_URL, proxy của một danh tính, hoặc máy chủ này); \"Target crashed\" hoặc \"renderer crashed\" nghĩa là container trình duyệt bị thiếu bộ nhớ hoặc /tmp; \"could not sign within\" nghĩa là gói bảo mật của nền tảng không ký được trong trang - gói này không tải được, hoặc nền tảng đã thay đổi cách ký; \"did not answer within\" nghĩa là browser-rpc vẫn đang thử khi dtk ngừng chờ, nên lý do nằm trong log của chính browser-rpc. Hãy chạy lại bước tự kiểm tra sau khi đã khắc phục.",
+      "smoke_failed": "Hãy đọc bước bị lỗi ở trên trước; smoke test thất bại thường là triệu chứng của bước proxy, kho danh tính hoặc chữ ký, không phải lỗi của chính nó.",
+      "step_crashed": "Đây là lỗi của dtk. Vui lòng báo lỗi và đính kèm báo cáo này.",
+      "signing_not_comparable": "Không có đánh giá nào cho các nền tảng này: không tham số nào mà hai trình ký dùng chung có bộ so sánh, các tham số dùng chung duy nhất là giá trị theo từng danh tính vốn không nói lên gì về thuật toán, hoặc không thể chạy so sánh - phần chi tiết sẽ cho biết trường hợp nào. Đây không phải bằng chứng về trình ký nào; luồng gốc không bị ảnh hưởng và vẫn phục vụ request."
+    }
+  },
+  "health": {
+    "detail": {
+      "timeout": "không phản hồi sau {seconds} giây",
+      "not_configured": "chưa cấu hình"
+    }
+  },
+  "identity": {
+    "import": {
+      "warning": {
+        "no_cookies": "Không phân tích được cookie nào từ văn bản đã dán.",
+        "logged_in_session": "Bộ cookie này mang một phiên đăng nhập, có giá trị như mật khẩu tài khoản. Hãy dùng một tài khoản riêng thay vì tài khoản chính của bạn.",
+        "unknown_browser": "Không xác định được trình duyệt từ User-Agent, nên không thể khớp hồ sơ TLS nào. Hãy cung cấp chính xác User-Agent của trình duyệt mà bạn đã sao chép các cookie này.",
+        "no_useful_cookies": "Không có cookie tuỳ chọn nào, nên danh tính này sẽ yếu. Bất kỳ cookie nào trong {optional} đều giúp nó mạnh hơn."
+      }
+    }
+  },
+  "api": {
+    "body_limit": {
+      "exceeded": "Body của request lớn hơn mức máy chủ này chấp nhận; giới hạn là {limit_kib} KiB."
+    }
+  }
+}

@@ -4,8 +4,9 @@ Resolution order is fixed by docs/design/14-i18n.md::
 
     ?lang= query parameter  ->  Accept-Language header  ->  configured default
 
-Only ``en`` and ``zh`` are recognized. Regional tags match by primary subtag
-(``zh-CN``, ``zh-Hans``, ``zh-TW`` all resolve to ``zh``); everything else falls
+Only the languages in :class:`Language` are recognized. Regional tags match by
+primary subtag (``zh-CN``, ``zh-Hans``, ``zh-TW`` all resolve to ``zh``;
+``vi-VN`` to ``vi``); everything else falls
 back to English rather than being half-served in a language we do not have.
 """
 
