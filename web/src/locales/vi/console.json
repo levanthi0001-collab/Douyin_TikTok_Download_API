@@ -112,7 +112,8 @@
     "signedInAs": "Đã đăng nhập với tên {username}",
     "notSignedIn": "Chưa đăng nhập",
     "rateLimit": "Giới hạn tần suất: còn {remaining} trên {limit}",
-    "breadcrumb": "Đường dẫn trang"
+    "breadcrumb": "Đường dẫn trang",
+    "guide": "Hướng dẫn"
   },
   "platform": {
     "name": {
@@ -268,60 +269,162 @@
     }
   },
   "guide": {
-    "description": "Mỗi phần của bảng điều khiển dùng để làm gì, và nên bắt đầu từ đâu.",
+    "description": "Đọc trang này để biết công cụ làm được gì và nên bắt đầu từ đâu.",
     "open": "Mở",
     "openPage": "Mở {page}",
+    "howTo": "Xem cách làm",
+    "hero": {
+      "title": "Chào mừng bạn",
+      "body": "Công cụ này giúp bạn tải video và ảnh Douyin, TikTok về máy mà không có logo, lưu lại thông tin bài đăng (lượt xem, lượt thích, bình luận) và tự động theo dõi các kênh bạn quan tâm.",
+      "next": "Không cần biết lập trình: làm lần lượt 5 bước bên dưới là dùng được. Bạn có thể mở lại trang này bất cứ lúc nào bằng nút “Hướng dẫn” ở góc trên bên phải.",
+      "dismiss": "Đã hiểu, vào trang chính"
+    },
     "quickstart": {
-      "title": "Bắt đầu nhanh",
-      "description": "Năm bước đưa một bản cài mới từ lần đăng nhập đầu tiên đến dữ liệu dùng được."
+      "title": "Bắt đầu trong 5 bước",
+      "description": "Làm theo thứ tự. Mỗi bước có nút Mở để đi thẳng tới đúng trang."
     },
     "step": {
       "diagnose": {
-        "title": "Kiểm tra hệ thống",
-        "body": "Chạy tự kiểm tra: thành phần, mạng, danh tính, chữ ký và một request thật."
+        "title": "Kiểm tra máy đã sẵn sàng",
+        "body": "Bấm “Chạy tự kiểm tra” và đợi vài giây. Các dòng màu xanh là ổn; màu vàng là cảnh báo, thường vẫn dùng được."
       },
       "identities": {
-        "title": "Bảo đảm có danh tính",
-        "body": "Mọi request đều đi ra dưới một danh tính. Tạo danh tính khách cho Douyin và TikTok, hoặc nhập danh tính đã đăng nhập."
+        "title": "Kiểm tra danh tính",
+        "body": "Danh tính giống như một tài khoản khách mà công cụ dùng để vào Douyin, TikTok thay bạn. Thường hệ thống đã tự tạo sẵn; nếu danh sách trống, bấm “Tạo danh tính” để tạo thêm."
       },
       "parse": {
-        "title": "Phân tích link và tải về",
-        "body": "Dán link hoặc đoạn chia sẻ Douyin/TikTok, xem bài đăng và lưu media không watermark."
+        "title": "Dán link video và tải về",
+        "body": "Trong ứng dụng Douyin hoặc TikTok, bấm Chia sẻ rồi Sao chép liên kết. Sang trang này, chọn tab “Một bài đăng”, dán link vào ô “Liên kết hoặc ID bài đăng” rồi bấm “Lưu media”."
       },
       "library": {
-        "title": "Tìm lại trong kho lưu trữ",
-        "body": "Mọi thứ đã phân tích đều được lưu ở đây: tìm kiếm, xuất file và gom thành bộ sưu tập."
+        "title": "Xem lại mọi thứ đã lưu",
+        "body": "Mọi video bạn đã tải hoặc tra cứu đều nằm trong Kho lưu trữ. Gõ vài chữ trong tiêu đề vào ô tìm kiếm để tìm lại."
       },
-      "playground": {
-        "title": "Thử các API còn lại",
-        "body": "Gọi bất kỳ endpoint nào (tác giả, bình luận, âm thanh, hashtag, phòng live, xu hướng) và sao chép request thành code."
+      "watchlist": {
+        "title": "Tự động theo dõi một kênh",
+        "body": "Muốn công cụ tự cập nhật một kênh? Dán link trang cá nhân vào ô “Mục tiêu”, chọn bao lâu kiểm tra một lần rồi bấm “Theo dõi”."
       }
     },
-    "catalogue": {
-      "title": "Tất cả các trang",
-      "description": "Đúng các trang và nhóm như menu bên trái, kèm công dụng của từng trang."
+    "main": {
+      "title": "Các tính năng chính",
+      "description": "Mỗi thẻ cho biết tính năng dùng để làm gì. Bấm “Xem cách làm” để xem từng bước, hoặc bấm Mở để vào thẳng trang đó."
+    },
+    "advanced": {
+      "title": "Tính năng nâng cao (cho lập trình viên và quản trị viên)",
+      "description": "Có thể bỏ qua nếu bạn chỉ cần tải và lưu video. Bấm vào đây để mở ra."
     },
     "feature": {
-      "identities": "Kho cookie mà request dùng để đi ra: tạo, nhập, kiểm tra và ngừng sử dụng.",
-      "proxies": "Các địa chỉ lối ra gắn với danh tính: thêm, kiểm tra và nhập hàng loạt.",
-      "scheduler": "Cách kho danh tính được xoay vòng và giới hạn tốc độ, danh tính nào phục vụ endpoint nào.",
-      "library": "Mọi thứ hệ thống đã lưu: tìm kiếm, xuất file, kiểm tra lại và bộ sưu tập.",
-      "downloads": "Phân tích link và lưu media về ổ đĩa của bạn, từng bài hoặc theo tác giả.",
-      "transcriptions": "Chuyển video đã tải thành văn bản, ngoại tuyến, ngay trên máy này.",
-      "watchlist": "Tác giả và bài đăng được thu thập lại theo lịch, để số liệu và bài mới luôn cập nhật.",
-      "playground": "Gọi bất kỳ endpoint nào qua biểu mẫu, xem phản hồi, chữ ký và request gửi lên nền tảng.",
-      "tools": "Công cụ nhỏ: ký và giải mã URL, nhận diện link, tạo một danh tính dùng một lần.",
-      "apiDocs": "Tài liệu REST đầy đủ, có thể thử gọi ngay trên hệ thống này.",
-      "mcp": "Kết nối AI agent với hệ thống này qua MCP.",
-      "apiKeys": "API key để gọi API từ script và dịch vụ khác, mỗi key có phạm vi quyền riêng.",
-      "endpointAccess": "Những endpoint nào trả lời mà không cần key.",
-      "users": "Tài khoản bảng điều khiển và vai trò của chúng.",
-      "logs": "Mọi request hệ thống đã xử lý, và log kiểm toán các thao tác quản trị.",
-      "system": "Thành phần, phiên bản, dung lượng lưu trữ và trạng thái cập nhật trong một trang.",
-      "diagnose": "Tự kiểm tra 6 bước, chỉ ra lỗi ở đâu và cần làm gì.",
-      "backup": "Tạo và khôi phục bản Backup của database.",
-      "notifications": "Kênh cảnh báo cho các sự kiện về kho danh tính, ngắt mạch và tình trạng.",
-      "settings": "Cài đặt khi chạy, chỉnh trực tiếp không cần khởi động lại."
+      "downloads": {
+        "when": "Dùng khi bạn muốn tải video hoặc ảnh từ Douyin, TikTok về máy, không có logo.",
+        "s1": "Tải 1 video: chọn tab “Một bài đăng”, dán link vào ô “Liên kết hoặc ID bài đăng” rồi bấm “Lưu media”.",
+        "s2": "Tải nhiều link cùng lúc: chọn tab “Nhiều bài đăng”, dán mỗi link một dòng vào ô “Dán liên kết” rồi bấm nút phân tích.",
+        "s3": "Tải hết video của một người: chọn tab “Bài đăng của một tác giả”, dán link trang cá nhân rồi bấm “Xếp hàng bài đăng của họ”.",
+        "s4": "Lấy file về máy tính: bấm vào dòng đã tải xong trong danh sách bên dưới, rồi bấm “Lưu tệp này”."
+      },
+      "library": {
+        "when": "Dùng khi bạn muốn xem lại, tìm kiếm hoặc sắp xếp những bài đăng đã lưu.",
+        "s1": "Gõ vài chữ trong tiêu đề hoặc mô tả vào ô tìm kiếm.",
+        "s2": "Bấm vào một bài để xem chi tiết. Muốn lưu luôn toàn bộ video cũ của tác giả đó, bấm “Lưu toàn bộ lịch sử”.",
+        "s3": "Gom bài thành nhóm: bấm “Bộ sưu tập” để tạo bộ sưu tập, chọn các bài rồi bấm “Thêm vào bộ sưu tập”.",
+        "s4": "Bấm “Xuất” ở góc trên để tải danh sách bài đăng về máy."
+      },
+      "transcriptions": {
+        "when": "Dùng khi bạn muốn chuyển lời nói trong video thành chữ, ví dụ để lấy kịch bản hoặc phụ đề.",
+        "s1": "Tính năng này phải được bật riêng khi cài đặt. Nếu nút bị mờ, nhờ người cài đặt bật giúp.",
+        "s2": "Vào trang Tải xuống, bấm vào một video đã tải xong, rồi bấm “Chuyển video thành văn bản”.",
+        "s3": "Quay lại trang này và bấm vào dòng kết quả để đọc, sao chép hoặc lưu thành file .txt."
+      },
+      "watchlist": {
+        "when": "Dùng khi bạn muốn công cụ tự kiểm tra một kênh hoặc một video theo lịch, để cập nhật số liệu và bài mới.",
+        "s1": "Trong khung “Theo dõi một mục tiêu”, chọn nền tảng, rồi chọn theo dõi “Một tác giả” hoặc một bài đăng.",
+        "s2": "Dán link trang cá nhân hoặc link video vào ô “Mục tiêu”. Dùng link đầy đủ, không dùng link rút gọn.",
+        "s3": "Chọn bao lâu kiểm tra một lần ở ô “Mỗi”, rồi bấm “Theo dõi”."
+      },
+      "identities": {
+        "when": "Danh tính giống như tài khoản khách mà công cụ dùng để vào Douyin, TikTok thay bạn. Mỗi nền tảng cần ít nhất một danh tính thì mới lấy được dữ liệu.",
+        "s1": "Xem danh sách: mỗi dòng là một danh tính, trạng thái màu xanh là đang hoạt động tốt.",
+        "s2": "Nếu thiếu: bấm “Tạo danh tính”, chọn nền tảng và số lượng, rồi xác nhận.",
+        "s3": "Muốn dùng tài khoản đã đăng nhập (để xem được nhiều hơn): bấm “Nhập cookie”. Nên dùng tài khoản phụ, không dùng tài khoản chính."
+      },
+      "proxies": {
+        "when": "Proxy là địa chỉ mạng trung gian, chỉ cần khi bạn tải rất nhiều và muốn tránh bị chặn. Dùng cá nhân thì có thể bỏ qua.",
+        "s1": "Bấm “Thêm proxy”, điền địa chỉ do nhà cung cấp proxy đưa cho bạn, rồi lưu.",
+        "s2": "Có nhiều proxy: bấm “Nhập hàng loạt” và dán mỗi proxy một dòng.",
+        "s3": "Bấm “Kiểm tra tất cả” để xem proxy nào còn dùng được."
+      },
+      "scheduler": {
+        "when": "Cho biết công cụ đang luân phiên các danh tính thế nào. Thường không cần chỉnh.",
+        "s1": "Xem mỗi nền tảng đang có bao nhiêu danh tính sẵn sàng.",
+        "s2": "Muốn hệ thống luôn giữ nhiều danh tính hơn: sửa số trong mục “Kích thước kho theo nền tảng” rồi lưu."
+      },
+      "diagnose": {
+        "when": "Dùng khi có gì đó không chạy, hoặc khi vừa cài xong và muốn kiểm tra mọi thứ.",
+        "s1": "Bấm “Chạy tự kiểm tra” và đợi vài giây.",
+        "s2": "Xanh là ổn, vàng là cảnh báo (thường vẫn dùng được), đỏ là lỗi cần sửa. Mỗi dòng lỗi đều ghi cách khắc phục.",
+        "s3": "Cần nhờ người khác xem giúp: bấm “Sao chép báo cáo” rồi gửi cho họ. Thông tin nhạy cảm đã được tự động che đi."
+      },
+      "system": {
+        "when": "Xem nhanh tình trạng máy: các thành phần có đang chạy không, ổ đĩa còn bao nhiêu chỗ.",
+        "s1": "Xem mục “Thành phần”: mọi thành phần nên ở trạng thái bình thường.",
+        "s2": "Bấm “Kiểm tra ngay” để xem có phiên bản mới không."
+      },
+      "logs": {
+        "when": "Xem lại lịch sử: công cụ đã lấy những gì, lúc nào, thành công hay bị lỗi.",
+        "s1": "Tab “Log request”: danh sách các lần lấy dữ liệu. Bấm vào một dòng để xem chi tiết.",
+        "s2": "Tab “Log kiểm toán”: ai đã thay đổi gì trong hệ thống."
+      },
+      "backup": {
+        "when": "Sao lưu dữ liệu để phòng khi máy hỏng hoặc phải cài lại.",
+        "s1": "Bấm “Tạo Backup”. Bản sao lưu sẽ hiện trong danh sách bên dưới.",
+        "s2": "Khi cần lấy lại dữ liệu, bấm “Khôi phục” ở bản muốn dùng. Việc này sẽ ghi đè dữ liệu hiện tại.",
+        "s3": "Chỉ quản trị viên mới làm được việc này."
+      },
+      "notifications": {
+        "when": "Nhận cảnh báo (ví dụ qua email) khi công cụ gặp sự cố, để không phải tự vào kiểm tra.",
+        "s1": "Bấm “Thêm kênh”, chọn cách nhận tin, điền thông tin rồi lưu.",
+        "s2": "Bấm “Gửi cảnh báo thử” để chắc chắn bạn nhận được tin."
+      },
+      "settings": {
+        "when": "Thay đổi cách công cụ hoạt động. Chỉ chỉnh khi bạn biết mình đang đổi gì.",
+        "s1": "Gõ vào ô tìm kiếm để tìm cài đặt cần đổi.",
+        "s2": "Đổi giá trị rồi bấm nút lưu ngay trên dòng đó.",
+        "s3": "Muốn trở về như cũ: bấm “Đặt lại về giá trị kế thừa”."
+      },
+      "playground": {
+        "when": "Thử lấy mọi loại dữ liệu (tác giả, bình luận, nhạc, hashtag, livestream, xu hướng) mà không cần viết code.",
+        "s1": "Chọn loại dữ liệu trong danh sách “Endpoint”.",
+        "s2": "Dán link hoặc ID vào các ô bên dưới.",
+        "s3": "Bấm “Gửi” và xem kết quả."
+      },
+      "tools": {
+        "when": "Công cụ nhỏ cho lập trình viên: nhận diện link, ký và giải mã chữ ký.",
+        "s1": "Dán link vào mục “Nhận diện liên kết” để biết đó là loại link gì."
+      },
+      "apiDocs": {
+        "when": "Tài liệu đầy đủ cho lập trình viên muốn gọi công cụ từ chương trình khác.",
+        "s1": "Đọc ngay trên trang, hoặc bấm “Mở Swagger UI” để thử gọi trực tiếp."
+      },
+      "mcp": {
+        "when": "Kết nối trợ lý AI (như Claude) để AI tự tra cứu và tải video giúp bạn.",
+        "s1": "Tạo một API key ở trang API key trước.",
+        "s2": "Trong mục “Cấu hình client”, chọn ứng dụng AI bạn dùng và sao chép đoạn cấu hình.",
+        "s3": "Thay dtk_YOUR_API_KEY bằng key vừa tạo, rồi dán cấu hình vào ứng dụng AI."
+      },
+      "apiKeys": {
+        "when": "Tạo “chìa khoá” để chương trình khác hoặc trợ lý AI dùng được công cụ này.",
+        "s1": "Bấm “Tạo key”, đặt tên và chọn quyền.",
+        "s2": "Sao chép key ngay vì key chỉ hiện một lần. Lưu ở nơi an toàn rồi bấm “Xong”.",
+        "s3": "Không dùng nữa thì bấm “Thu hồi” để huỷ key."
+      },
+      "endpointAccess": {
+        "when": "Chọn chức năng nào được dùng mà không cần key. Mặc định đều khoá để an toàn.",
+        "s1": "Bật công tắc ở dòng muốn mở. Chỉ mở khi bạn hiểu rõ, vì ai truy cập được máy này cũng sẽ dùng được."
+      },
+      "users": {
+        "when": "Thêm tài khoản cho người khác cùng dùng, và đổi mật khẩu của bạn.",
+        "s1": "Bấm “Thêm người dùng”, điền tên, chọn vai trò và mật khẩu ban đầu.",
+        "s2": "Đổi mật khẩu của bạn ở mục phía dưới rồi bấm “Đổi mật khẩu”."
+      }
     }
   },
   "identity": {

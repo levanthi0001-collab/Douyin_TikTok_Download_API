@@ -83,8 +83,76 @@
   align-self: flex-start;
 }
 
+/* Welcome banner: the one accent-coloured surface on the page, so it is the
+   first thing a newcomer reads. */
+.hero {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  padding: var(--space-5) var(--space-6);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-lg);
+  background: var(--accent-subtle);
+}
+
+.heroText {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.heroTitle {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-lg);
+  line-height: var(--leading-lg);
+  color: var(--accent-text);
+}
+
+.heroBody {
+  margin: 0 0 var(--space-1);
+  color: var(--text);
+}
+
+/* "How to" steps folded inside a tile. */
+.howTo {
+  font-size: var(--text-sm);
+}
+
+.howToSummary {
+  cursor: pointer;
+  color: var(--accent-text);
+  font-weight: 500;
+}
+
+.howToList {
+  margin: var(--space-2) 0 0;
+  padding-left: var(--space-5);
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+/* Developer and admin pages, folded away by default. */
+.advanced {
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+}
+
+.advancedSummary {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
 @media (max-width: 600px) {
-  .step {
+  .step,
+  .hero {
     flex-wrap: wrap;
+  }
+
+  .hero {
+    padding: var(--space-4);
   }
 }

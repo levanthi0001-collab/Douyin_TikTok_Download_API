@@ -251,8 +251,11 @@ for (const file of sources(src)) {
     for (const language of LANGUAGES) {
       const catalog = catalogs.get(`${language}:console`)
       for (const key of keys) {
-        if (!catalog.has(`guide.feature.${key}`)) {
-          problems.push(`${language}/console.json is missing guide.feature.${key}`)
+        // `when`: what the page is for; `s1`: at least one how-to step.
+        for (const part of ['when', 's1']) {
+          if (!catalog.has(`guide.feature.${key}.${part}`)) {
+            problems.push(`${language}/console.json is missing guide.feature.${key}.${part}`)
+          }
         }
       }
     }

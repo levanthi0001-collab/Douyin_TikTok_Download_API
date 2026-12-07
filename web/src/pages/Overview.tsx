@@ -13,6 +13,8 @@ import {
   GaugeIcon,
   MetricTile,
   OverviewGuide,
+  hasSeenGuide,
+  markGuideSeen,
   PageHeader,
   Select,
   StatusBadge,
@@ -184,15 +186,31 @@ function diskTone(storage: StorageTotals | undefined): 'warning' | 'danger' | un
 type OverviewTab = 'dashboard' | 'guide'
 
 /**
- * Overview has two tabs: the live dashboard (the default, unchanged) and a
- * static guide for someone new to the console. The tab lives in `?tab=` like
- * the Logs page's, so a link can open the guide directly. The dashboard is only
+ * Overview has two tabs: the live dashboard and a static guide for someone new
+ * to the console. The tab lives in `?tab=` like the Logs page's, so a link (and
+ * the top bar's Guide button) can open the guide directly. With no `?tab=`, a
+ * browser that has never dismissed the guide gets the guide; after that, the
+ * dashboard. Picking a tab always writes it to the URL, so a browser that
+ * cannot store the flag can still reach the dashboard. The dashboard is only
  * mounted on its own tab, so the guide does not poll anything.
  */
 export default function Overview() {
   const { t } = useTranslation(['console', 'common'])
   const [searchParams, setSearchParams] = useSearchParams()
-  const tab: OverviewTab = searchParams.get('tab') === 'guide' ? 'guide' : 'dashboard'
+  const requested = searchParams.get('tab')
+  const tab: OverviewTab =
+    requested === 'guide' || requested === 'dashboard'
+      ? requested
+      : hasSeenGuide()
+        ? 'dashboard'
+        : 'guide'
+
+  const select = (id: OverviewTab): void => {
+    if (id === 'dashboard') markGuideSeen()
+    const next = new URLSearchParams(searchParams)
+    next.set('tab', id)
+    setSearchParams(next, { replace: true })
+  }
 
   const tabs = (
     <div className="u-row u-row-wrap" role="tablist" aria-label={t('console:page.overview.title')}>
@@ -205,10 +223,7 @@ export default function Overview() {
           aria-controls={`overview-panel-${id}`}
           variant={tab === id ? 'secondary' : 'ghost'}
           onClick={() => {
-            const next = new URLSearchParams(searchParams)
-            if (id === 'dashboard') next.delete('tab')
-            else next.set('tab', id)
-            setSearchParams(next, { replace: true })
+            select(id)
           }}
         >
           {t(`console:overview.tab.${id}`)}
@@ -226,7 +241,11 @@ export default function Overview() {
         />
         {tabs}
         <div id="overview-panel-guide" role="tabpanel" aria-labelledby="overview-tab-guide">
-          <OverviewGuide />
+          <OverviewGuide
+            onDismiss={() => {
+              select('dashboard')
+            }}
+          />
         </div>
       </div>
     )

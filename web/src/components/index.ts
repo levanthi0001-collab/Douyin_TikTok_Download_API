@@ -76,7 +76,7 @@ export type { MetricTileProps } from './MetricTile'
 export { Modal } from './Modal'
 export type { ModalProps, ModalSize } from './Modal'
 
-export { OverviewGuide } from './OverviewGuide'
+export { OverviewGuide, hasSeenGuide, markGuideSeen } from './OverviewGuide'
 
 export { PageHeader } from './PageHeader'
 export type { PageHeaderProps } from './PageHeader'
