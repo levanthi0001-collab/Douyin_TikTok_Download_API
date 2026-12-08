@@ -147,7 +147,8 @@
   "language": {
     "label": "语言",
     "en": "English",
-    "zh": "中文"
+    "zh": "中文",
+    "vi": "Tiếng Việt"
   },
   "nav": {
     "primary": "主导航",

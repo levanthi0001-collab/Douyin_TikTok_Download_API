@@ -360,14 +360,15 @@ class TestConsoleHygiene:
             return out
 
         for en_file in sorted(en_dir.glob("*.json")):
-            zh_file = zh_dir / en_file.name
-            assert zh_file.exists(), f"missing Chinese catalogue: {en_file.name}"
             en_keys = flatten(json.loads(en_file.read_text(encoding="utf-8")))
-            zh_keys = flatten(json.loads(zh_file.read_text(encoding="utf-8")))
-            assert en_keys == zh_keys, (
-                f"{en_file.name}: only in en {sorted(en_keys - zh_keys)[:8]}, "
-                f"only in zh {sorted(zh_keys - en_keys)[:8]}"
-            )
+            for other in ("zh", "vi"):
+                other_file = WEB / "locales" / other / en_file.name
+                assert other_file.exists(), f"missing {other} catalogue: {en_file.name}"
+                other_keys = flatten(json.loads(other_file.read_text(encoding="utf-8")))
+                assert en_keys == other_keys, (
+                    f"{en_file.name}: only in en {sorted(en_keys - other_keys)[:8]}, "
+                    f"only in {other} {sorted(other_keys - en_keys)[:8]}"
+                )
 
 
 # --------------------------------------------------------------------------
@@ -435,7 +436,7 @@ def test_no_console_group_is_left_without_settings() -> None:
     assert not stale, f"console groups no setting uses any more: {stale}"
 
 
-@pytest.mark.parametrize("language", ["en", "zh"])
+@pytest.mark.parametrize("language", ["en", "zh", "vi"])
 def test_every_console_group_is_named_in_both_languages(language: str) -> None:
     console = json.loads(
         (REPO / "web" / "src" / "locales" / language / "console.json").read_text(encoding="utf-8")
@@ -446,7 +447,7 @@ def test_every_console_group_is_named_in_both_languages(language: str) -> None:
         assert group in settings["groupHint"], f"{language}: settings.groupHint.{group} is missing"
 
 
-@pytest.mark.parametrize("language", ["en", "zh"])
+@pytest.mark.parametrize("language", ["en", "zh", "vi"])
 def test_every_constrained_setting_has_its_choices_explained(language: str) -> None:
     """A picker whose options are bare keys makes the reader guess what they do."""
     from dtk.core.config import RUNTIME_SETTINGS
@@ -828,7 +829,7 @@ def test_the_mcp_guide_lists_the_tools_the_server_registers() -> None:
 
     # Every one of them also needs a description in both languages, or the row
     # renders as its own key.
-    for language in ("en", "zh"):
+    for language in ("en", "zh", "vi"):
         console = json.loads(
             (REPO / "web" / "src" / "locales" / language / "console.json").read_text(
                 encoding="utf-8"
@@ -1281,7 +1282,7 @@ def test_the_forbidden_message_does_not_claim_a_credential_it_may_not_have() -> 
     because the message cannot: templates here are `str.format_map`, not ICU,
     so there is nothing to branch on.
     """
-    for language in ("en", "zh"):
+    for language in ("en", "zh", "vi"):
         catalogue = json.loads(
             (SRC / "i18n" / "locales" / f"errors.{language}.json").read_text(encoding="utf-8")
         )

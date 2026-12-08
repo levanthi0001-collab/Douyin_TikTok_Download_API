@@ -1,6 +1,6 @@
 import { useMemo, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, useLocation } from 'wouter'
+import { Link, useLocation, useSearchParams } from 'wouter'
 
 import {
   AlertIcon,
@@ -12,6 +12,9 @@ import {
   ErrorState,
   GaugeIcon,
   MetricTile,
+  OverviewGuide,
+  hasSeenGuide,
+  markGuideSeen,
   PageHeader,
   Select,
   StatusBadge,
@@ -180,7 +183,77 @@ function diskTone(storage: StorageTotals | undefined): 'warning' | 'danger' | un
   return undefined
 }
 
+type OverviewTab = 'dashboard' | 'guide'
+
+/**
+ * Overview has two tabs: the live dashboard and a static guide for someone new
+ * to the console. The tab lives in `?tab=` like the Logs page's, so a link (and
+ * the top bar's Guide button) can open the guide directly. With no `?tab=`, a
+ * browser that has never dismissed the guide gets the guide; after that, the
+ * dashboard. Picking a tab always writes it to the URL, so a browser that
+ * cannot store the flag can still reach the dashboard. The dashboard is only
+ * mounted on its own tab, so the guide does not poll anything.
+ */
 export default function Overview() {
+  const { t } = useTranslation(['console', 'common'])
+  const [searchParams, setSearchParams] = useSearchParams()
+  const requested = searchParams.get('tab')
+  const tab: OverviewTab =
+    requested === 'guide' || requested === 'dashboard'
+      ? requested
+      : hasSeenGuide()
+        ? 'dashboard'
+        : 'guide'
+
+  const select = (id: OverviewTab): void => {
+    if (id === 'dashboard') markGuideSeen()
+    const next = new URLSearchParams(searchParams)
+    next.set('tab', id)
+    setSearchParams(next, { replace: true })
+  }
+
+  const tabs = (
+    <div className="u-row u-row-wrap" role="tablist" aria-label={t('console:page.overview.title')}>
+      {(['dashboard', 'guide'] as const).map((id) => (
+        <Button
+          key={id}
+          role="tab"
+          id={`overview-tab-${id}`}
+          aria-selected={tab === id}
+          aria-controls={`overview-panel-${id}`}
+          variant={tab === id ? 'secondary' : 'ghost'}
+          onClick={() => {
+            select(id)
+          }}
+        >
+          {t(`console:overview.tab.${id}`)}
+        </Button>
+      ))}
+    </div>
+  )
+
+  if (tab === 'guide') {
+    return (
+      <div className="u-page">
+        <PageHeader
+          title={t('console:page.overview.title')}
+          description={t('console:guide.description')}
+        />
+        {tabs}
+        <div id="overview-panel-guide" role="tabpanel" aria-labelledby="overview-tab-guide">
+          <OverviewGuide
+            onDismiss={() => {
+              select('dashboard')
+            }}
+          />
+        </div>
+      </div>
+    )
+  }
+  return <OverviewDashboard tabs={tabs} />
+}
+
+function OverviewDashboard({ tabs }: { tabs: ReactNode }) {
   const { t } = useTranslation(['console', 'common'])
   const format = useFormatters()
   const [, navigate] = useLocation()
@@ -470,6 +543,8 @@ export default function Overview() {
           </>
         }
       />
+
+      {tabs}
 
       {fresh ? (
         <Card>

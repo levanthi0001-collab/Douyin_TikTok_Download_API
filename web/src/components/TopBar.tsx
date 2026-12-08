@@ -5,8 +5,9 @@ import { cn } from '@/lib/cn'
 import { navItemFor } from '@/lib/nav'
 import { useSession, useSignOut } from '@/hooks/useSession'
 
+import { Button } from './Button'
 import { LanguageSwitcher } from './LanguageSwitcher'
-import { LogoutIcon, MenuIcon, UsersIcon } from './Icons'
+import { BookIcon, LogoutIcon, MenuIcon, UsersIcon } from './Icons'
 import { Menu, MenuItem, MenuSection } from './Menu'
 import { ThemeToggle } from './ThemeToggle'
 import styles from './shell.module.css'
@@ -48,6 +49,18 @@ export function TopBar({ onOpenNav }: TopBarProps) {
         <span className={styles.envTag} title={t('console:shell.environment')}>
           {host}
         </span>
+        {/* Always in reach, labelled rather than icon-only: it is the way back
+            to the guide for someone who dismissed it and got lost. */}
+        <Button
+          size="sm"
+          variant="secondary"
+          icon={<BookIcon size={13} />}
+          onClick={() => {
+            navigate('/?tab=guide')
+          }}
+        >
+          {t('console:shell.guide')}
+        </Button>
         <LanguageSwitcher />
         <ThemeToggle />
         <Menu

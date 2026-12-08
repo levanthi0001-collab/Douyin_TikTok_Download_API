@@ -816,7 +816,7 @@ def extra_url_hosts(config: Config) -> frozenset[str]:
     return frozenset(config.get("security.url_allowlist"))
 
 
-LangCode = Literal["en", "zh"]
+LangCode = Literal["en", "zh", "vi"]
 
 __all__ = [
     "RUNTIME_SETTINGS",

@@ -112,7 +112,8 @@
     "signedInAs": "Signed in as {username}",
     "notSignedIn": "Not signed in",
     "rateLimit": "Rate limit: {remaining} of {limit} left",
-    "breadcrumb": "Breadcrumb"
+    "breadcrumb": "Breadcrumb",
+    "guide": "Guide"
   },
   "platform": {
     "name": {
@@ -261,7 +262,170 @@
     "byEndpoint": "Success rate by endpoint",
     "byEndpointHint": "The busiest endpoints in this window, up to six. Pick one above to see it on its own.",
     "transcriptions": "Transcriptions",
-    "transcriptionsHint": "stored videos turned into text"
+    "transcriptionsHint": "stored videos turned into text",
+    "tab": {
+      "dashboard": "Dashboard",
+      "guide": "Guide"
+    }
+  },
+  "guide": {
+    "description": "Read this page to see what the tool can do and where to start.",
+    "open": "Open",
+    "openPage": "Open {page}",
+    "howTo": "Show me how",
+    "hero": {
+      "title": "Welcome",
+      "body": "This tool downloads Douyin and TikTok videos and photos without the logo, keeps each post’s details (views, likes, comments), and can follow the accounts you care about for you.",
+      "next": "No programming needed: go through the 5 steps below and you are ready. You can come back to this page any time with the “Guide” button at the top right.",
+      "dismiss": "Got it, take me to the dashboard"
+    },
+    "quickstart": {
+      "title": "Get started in 5 steps",
+      "description": "Go in order. Each step has an Open button that takes you to the right page."
+    },
+    "step": {
+      "diagnose": {
+        "title": "Check the tool is ready",
+        "body": "Click “Run self check” and wait a few seconds. Green lines are fine; yellow is a warning and usually still works."
+      },
+      "identities": {
+        "title": "Check the identities",
+        "body": "An identity is like a guest account the tool uses to visit Douyin and TikTok for you. They are usually created automatically; if the list is empty, click “Mint” to add some."
+      },
+      "parse": {
+        "title": "Paste a video link and download it",
+        "body": "In the Douyin or TikTok app, tap Share, then Copy link. On this page pick the “A post” tab, paste the link into “Link or post id” and click “Save the media”."
+      },
+      "library": {
+        "title": "Find everything you saved",
+        "body": "Every video you downloaded or looked up is kept in the Library. Type a few words from the title into the search box to find it again."
+      },
+      "watchlist": {
+        "title": "Follow an account automatically",
+        "body": "Want the tool to keep an account up to date? Paste the profile link into “Target”, choose how often to check, and click “Watch”."
+      }
+    },
+    "main": {
+      "title": "Main features",
+      "description": "Each card says what a feature is for. Click “Show me how” for the steps, or Open to go straight to the page."
+    },
+    "advanced": {
+      "title": "Advanced features (for developers and administrators)",
+      "description": "Skip this if you only want to download and keep videos. Click to expand."
+    },
+    "feature": {
+      "downloads": {
+        "when": "Use it to download videos or photos from Douyin and TikTok to your computer, without the logo.",
+        "s1": "One video: pick the “A post” tab, paste the link into “Link or post id” and click “Save the media”.",
+        "s2": "Several links at once: pick the “Many posts” tab, paste one link per line into “Paste links” and click the parse button.",
+        "s3": "Every video from one person: pick the “An author's posts” tab, paste their profile link and click “Queue their posts”.",
+        "s4": "Get the file onto your computer: click a finished row in the list below, then click “Save this file”."
+      },
+      "library": {
+        "when": "Use it to look back through, search and organise the posts you have saved.",
+        "s1": "Type a few words from the title or description into the search box.",
+        "s2": "Click a post to see its details. To keep all of that author’s older videos too, click “Archive their history”.",
+        "s3": "Group posts: click “Collections” to make a collection, select posts and click “Add to collection”.",
+        "s4": "Click “Export” at the top to download the list of posts."
+      },
+      "transcriptions": {
+        "when": "Use it to turn what is said in a video into text, for example a script or subtitles.",
+        "s1": "This feature has to be switched on when the tool is installed. If the button is greyed out, ask whoever installed it.",
+        "s2": "On the Downloads page, click a finished video, then click “Transcribe video”.",
+        "s3": "Come back here and click the result to read it, copy it or save it as a .txt file."
+      },
+      "watchlist": {
+        "when": "Use it to have the tool check an account or a video on a schedule, keeping its numbers and new posts up to date.",
+        "s1": "In “Watch a target”, pick the platform, then choose to watch “An author” or a single post.",
+        "s2": "Paste the profile or video link into “Target”. Use the full link, not a shortened one.",
+        "s3": "Choose how often to check in “Every”, then click “Watch”."
+      },
+      "identities": {
+        "when": "An identity is like a guest account the tool uses to visit Douyin and TikTok for you. Each platform needs at least one before anything can be fetched.",
+        "s1": "Look at the list: each row is one identity, and green means it is working.",
+        "s2": "If there are none: click “Mint”, pick the platform and how many, and confirm.",
+        "s3": "To use a signed-in account (to see more): click “Import cookies”. Use a spare account, never your main one."
+      },
+      "proxies": {
+        "when": "A proxy is a go-between network address. You only need one if you download a lot and want to avoid being blocked; for personal use you can skip it.",
+        "s1": "Click “Add proxy”, enter the address your proxy provider gave you, and save.",
+        "s2": "Many proxies: click “Bulk import” and paste one per line.",
+        "s3": "Click “Test all” to see which ones still work."
+      },
+      "scheduler": {
+        "when": "Shows how the tool takes turns between identities. Usually nothing to change here.",
+        "s1": "See how many identities each platform has ready.",
+        "s2": "To keep more identities on hand: change the numbers under “Pool size per platform” and save."
+      },
+      "diagnose": {
+        "when": "Use it when something is not working, or right after installing, to check everything.",
+        "s1": "Click “Run self check” and wait a few seconds.",
+        "s2": "Green is fine, yellow is a warning (usually still works), red is a problem to fix. Each problem line says what to do.",
+        "s3": "Need someone else to look? Click “Copy report” and send it to them. Sensitive details are hidden automatically."
+      },
+      "system": {
+        "when": "A quick look at the tool’s health: whether its parts are running and how much disk space is left.",
+        "s1": "Check “Components”: everything should look normal.",
+        "s2": "Click “Check now” to see whether a new version is out."
+      },
+      "logs": {
+        "when": "Look back at the history: what the tool fetched, when, and whether it worked.",
+        "s1": "The “Request log” tab lists every fetch. Click a row for details.",
+        "s2": "The “Audit log” tab shows who changed what."
+      },
+      "backup": {
+        "when": "Back up your data in case the computer breaks or the tool has to be reinstalled.",
+        "s1": "Click “Create backup”. The backup appears in the list below.",
+        "s2": "To get your data back, click “Restore” on the backup you want. This replaces the current data.",
+        "s3": "Only administrators can do this."
+      },
+      "notifications": {
+        "when": "Get an alert (for example by email) when the tool runs into trouble, so you do not have to keep checking.",
+        "s1": "Click “Add channel”, choose how to be told, fill in the details and save.",
+        "s2": "Click “Send test alert” to make sure the message reaches you."
+      },
+      "settings": {
+        "when": "Change how the tool behaves. Only change things you understand.",
+        "s1": "Type into the search box to find the setting.",
+        "s2": "Change the value and click the save button on that same row.",
+        "s3": "To undo a change: click “Reset to inherited”."
+      },
+      "playground": {
+        "when": "Try fetching any kind of data (authors, comments, music, hashtags, live streams, trending) without writing code.",
+        "s1": "Pick what to fetch from the “Endpoint” list.",
+        "s2": "Paste a link or id into the fields below.",
+        "s3": "Click “Send” and read the result."
+      },
+      "tools": {
+        "when": "Small tools for developers: identify links, compute and decode signatures.",
+        "s1": "Paste a link into “Identify a link” to see what kind of link it is."
+      },
+      "apiDocs": {
+        "when": "Full documentation for developers who want to use the tool from another program.",
+        "s1": "Read it right here, or click “Open Swagger UI” to try calls directly."
+      },
+      "mcp": {
+        "when": "Connect an AI assistant (such as Claude) so it can look up and download videos for you.",
+        "s1": "First create an API key on the API keys page.",
+        "s2": "Under “Client configuration”, pick the AI app you use and copy the snippet.",
+        "s3": "Replace dtk_YOUR_API_KEY with your new key and paste the snippet into the AI app."
+      },
+      "apiKeys": {
+        "when": "Create a “key” so other programs or an AI assistant can use this tool.",
+        "s1": "Click “Create key”, give it a name and choose what it may do.",
+        "s2": "Copy the key straight away: it is shown only once. Keep it somewhere safe, then click “Done”.",
+        "s3": "No longer needed? Click “Revoke” to cancel the key."
+      },
+      "endpointAccess": {
+        "when": "Choose which functions can be used without a key. Everything is locked by default, for safety.",
+        "s1": "Turn on the switch for a row to open it. Only do this if you understand it: anyone who can reach this computer could then use it."
+      },
+      "users": {
+        "when": "Add accounts for other people, and change your own password.",
+        "s1": "Click “Add user”, enter a name, choose a role and a first password.",
+        "s2": "Change your own password in the section below and click “Change password”."
+      }
+    }
   },
   "identity": {
     "column": {

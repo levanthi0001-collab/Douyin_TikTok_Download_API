@@ -223,6 +223,7 @@ PLATFORM_READ_SCOPES: tuple[Scope, ...] = tuple(Scope(f"{p.value}:read") for p i
 class Language(StrEnum):
     EN = "en"
     ZH = "zh"
+    VI = "vi"
 
 
 DEFAULT_LANGUAGE = Language.EN

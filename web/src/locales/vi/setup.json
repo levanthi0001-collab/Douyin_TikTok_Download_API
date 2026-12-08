@@ -1,0 +1,71 @@
+{
+  "title": "Thiết lập dtk",
+  "subtitle": "Bốn bước, sau đó bảng điều khiển là của bạn.",
+  "tokenBanner": {
+    "title": "Cần token thiết lập",
+    "description": "Token nằm trong Log của container api, ở dòng có /setup?token=. Trong thư mục dtk, hãy chạy ./dtkctl logs api nếu bạn đã dùng trình cài đặt, hoặc docker compose -p dtk -f docker/compose.yml logs api nếu không, rồi dán token vào đây.",
+    "label": "Token thiết lập",
+    "hint": "Token hết hạn sau 24 giờ kể từ khi container api khởi động."
+  },
+  "step": {
+    "admin": {
+      "title": "Tạo quản trị viên",
+      "description": "Tài khoản này có toàn quyền, kể cả thay đổi các cài đặt nhạy cảm."
+    },
+    "proxy": {
+      "title": "Thêm Proxy",
+      "description": "Không bắt buộc. Nếu không có Proxy, mọi danh tính sẽ dùng chung địa chỉ egress của máy chủ."
+    },
+    "mint": {
+      "title": "Tạo danh tính đầu tiên",
+      "description": "Danh tính mang fingerprint và Cookie dùng cho các request tới nền tảng.",
+      "unavailable": "Instance này không có container trình duyệt nên không thể tạo danh tính. Đây vẫn là cách chạy được hỗ trợ - hãy nhập Cookie thay thế - hoặc khởi động trình duyệt rồi quay lại."
+    },
+    "smoke": {
+      "title": "Kiểm tra nhanh",
+      "description": "Phân tích một liên kết công khai thật từ đầu đến cuối, để bạn biết hệ thống hoạt động trước khi sử dụng."
+    }
+  },
+  "admin": {
+    "username": "Tên người dùng",
+    "password": "Mật khẩu",
+    "confirmPassword": "Xác nhận mật khẩu",
+    "passwordHint": "Tối thiểu {min} ký tự. Không có tính năng đặt lại mật khẩu qua email; muốn khôi phục cần dùng lệnh CLI.",
+    "mismatch": "Hai mật khẩu không khớp.",
+    "submit": "Tạo quản trị viên"
+  },
+  "proxy": {
+    "label": "Danh sách Proxy",
+    "placeholder": "Mỗi dòng một Proxy",
+    "formats": "Định dạng được chấp nhận: host:port, host:port:user:pass, user:pass@host:port, scheme://user:pass@host:port",
+    "skip": "Bỏ qua lúc này",
+    "submit": "Thêm và kiểm tra"
+  },
+  "mint": {
+    "platform": "Nền tảng",
+    "submit": "Tạo danh tính",
+    "running": "Đang tạo danh tính. Việc này mất vài giây.",
+    "success": "Danh tính đã sẵn sàng.",
+    "skip": "Bỏ qua lúc này",
+    "unavailableHint": "Hãy chạy nó cùng các container khác, đặt DTK_BROWSER_RPC_URL=http://browser-rpc:9000 trong .env, rồi khởi động lại. Nếu không có nó, hãy thêm danh tính từ trang Danh tính bằng cách dán Cookie từ trình duyệt mà bạn đã đăng nhập sẵn.",
+    "continueWithoutMinting": "Tiếp tục mà không tạo danh tính"
+  },
+  "smoke": {
+    "url": "Liên kết kiểm tra",
+    "urlHint": "Bất kỳ liên kết video công khai nào trên nền tảng được hỗ trợ.",
+    "submit": "Chạy kiểm tra nhanh",
+    "running": "Đang chạy toàn bộ quy trình.",
+    "success": "Request từ đầu đến cuối đã thành công.",
+    "failed": "Kiểm tra nhanh thất bại. Trang Chẩn đoán sẽ cho biết bước nào bị lỗi."
+  },
+  "done": {
+    "title": "Thiết lập hoàn tất",
+    "description": "Mở bảng điều khiển.",
+    "action": "Đi tới Tổng quan"
+  },
+  "alreadyInitialized": {
+    "title": "Đã khởi tạo",
+    "description": "Instance này đã có quản trị viên.",
+    "action": "Đăng nhập"
+  }
+}

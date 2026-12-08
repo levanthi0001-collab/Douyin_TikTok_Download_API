@@ -1,0 +1,158 @@
+/* Overview > Guide tab. Tokens only, so light and dark both follow the theme. */
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  background: var(--bg-raised);
+}
+
+.stepNumber {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  background: var(--accent-subtle);
+  color: var(--accent-text);
+  font-weight: 600;
+  font-size: var(--text-sm);
+}
+
+.stepText {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.stepTitle {
+  margin: 0;
+  font-weight: 600;
+}
+
+.stepBody {
+  margin: var(--space-1) 0 0;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  background: var(--bg-raised);
+}
+
+.tileHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 600;
+}
+
+.tileIcon {
+  flex: none;
+  display: inline-flex;
+  color: var(--accent-text);
+}
+
+.tileBody {
+  flex: 1 1 auto;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.tileAction {
+  align-self: flex-start;
+}
+
+/* Welcome banner: the one accent-coloured surface on the page, so it is the
+   first thing a newcomer reads. */
+.hero {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  padding: var(--space-5) var(--space-6);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-lg);
+  background: var(--accent-subtle);
+}
+
+.heroText {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.heroTitle {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-lg);
+  line-height: var(--leading-lg);
+  color: var(--accent-text);
+}
+
+.heroBody {
+  margin: 0 0 var(--space-1);
+  color: var(--text);
+}
+
+/* "How to" steps folded inside a tile. */
+.howTo {
+  font-size: var(--text-sm);
+}
+
+.howToSummary {
+  cursor: pointer;
+  color: var(--accent-text);
+  font-weight: 500;
+}
+
+.howToList {
+  margin: var(--space-2) 0 0;
+  padding-left: var(--space-5);
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+/* Developer and admin pages, folded away by default. */
+.advanced {
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+}
+
+.advancedSummary {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+@media (max-width: 600px) {
+  .step,
+  .hero {
+    flex-wrap: wrap;
+  }
+
+  .hero {
+    padding: var(--space-4);
+  }
+}

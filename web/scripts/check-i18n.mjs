@@ -22,7 +22,7 @@ const localesDir = resolve(here, '..', 'src', 'locales')
 const errorsPy = resolve(here, '..', '..', 'src', 'dtk', 'core', 'errors.py')
 const apiRoutesDir = resolve(here, '..', '..', 'src', 'dtk', 'api', 'routes')
 
-const LANGUAGES = ['en', 'zh']
+const LANGUAGES = ['en', 'zh', 'vi']
 const NAMESPACES = ['common', 'console', 'errors', 'setup']
 
 const problems = []
@@ -232,6 +232,33 @@ for (const file of sources(src)) {
       `${relative(src, file)} asks for "${namespace ? `${namespace}:` : ''}${key}", ` +
         'which no catalogue has',
     )
+  }
+}
+
+// 7: every page in the navigation is described on the Overview > Guide tab.
+// The guide's catalogue is built from NAV_ITEMS, so a page added to the
+// sidebar appears there automatically - and would render a bare key without
+// this.
+{
+  const navTs = resolve(here, '..', 'src', 'lib', 'nav.ts')
+  const block = readFileSync(navTs, 'utf8').match(/export const NAV_ITEMS[^=]*=\s*\[([\s\S]*?)\n\]/)
+  if (!block) {
+    problems.push('could not find NAV_ITEMS in src/lib/nav.ts')
+  } else {
+    const keys = [...block[1].matchAll(/labelKey:\s*'nav\.([A-Za-z]+)'/g)]
+      .map((match) => match[1])
+      .filter((key) => key !== 'overview')
+    for (const language of LANGUAGES) {
+      const catalog = catalogs.get(`${language}:console`)
+      for (const key of keys) {
+        // `when`: what the page is for; `s1`: at least one how-to step.
+        for (const part of ['when', 's1']) {
+          if (!catalog.has(`guide.feature.${key}.${part}`)) {
+            problems.push(`${language}/console.json is missing guide.feature.${key}.${part}`)
+          }
+        }
+      }
+    }
   }
 }
 

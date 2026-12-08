@@ -835,3 +835,22 @@ def test_every_written_diagnose_action_is_one_a_step_can_reach() -> None:
             f"{language}: diagnose actions written but unreachable, because their "
             f"code is not in ACTIONABLE_CODES: {unreachable}"
         )
+
+
+# ---------------------------------------------------------------------------
+# Vietnamese
+# ---------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("tag", ["vi", "vi-VN", "VI-vn"])
+def test_vietnamese_tags_match_vi(tag: str) -> None:
+    assert match_language(tag) is Language.VI
+
+
+def test_accept_language_vietnamese_resolves_vi() -> None:
+    assert resolve_language(None, "vi-VN,vi;q=0.9,en;q=0.8") is Language.VI
+    assert resolve_language("vi", "zh-CN") is Language.VI
+
+
+def test_vietnamese_error_copy_is_translated() -> None:
+    assert render(ErrorCode.NOT_FOUND, Language.VI) != render(ErrorCode.NOT_FOUND, Language.EN)

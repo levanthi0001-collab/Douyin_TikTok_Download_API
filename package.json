@@ -1,0 +1,14 @@
+{
+  "name": "dtk-root",
+  "private": true,
+  "description": "Shortcuts so the web console's npm scripts can be run from the repository root. The console itself lives in web/.",
+  "scripts": {
+    "postinstall": "npm --prefix web install",
+    "dev": "npm --prefix web run dev",
+    "build": "npm --prefix web run build",
+    "preview": "npm --prefix web run preview",
+    "typecheck": "npm --prefix web run typecheck",
+    "lint": "npm --prefix web run lint",
+    "verify": "npm --prefix web run verify"
+  }
+}

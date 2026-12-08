@@ -1,0 +1,88 @@
+{
+  "title": "Request thất bại",
+  "code": {
+    "CANCELLED": "Tác vụ đã bị huỷ trước khi hoàn tất.",
+    "CONTENT_PRIVATE": "Nội dung này ở chế độ riêng tư hoặc đã bị tác giả gỡ bỏ.",
+    "MEDIA_WITHHELD": "TikTok không cung cấp media của bài đăng này: đây là video TikTok Shop.",
+    "DOWNLOADER_UNAVAILABLE": "Trình tải xuống không hoạt động",
+    "TRANSCRIBER_UNAVAILABLE": "Dịch vụ chuyển giọng nói thành văn bản không khả dụng",
+    "ENDPOINT_CIRCUIT_OPEN": "Endpoint này đang tạm dừng sau nhiều lần thất bại liên tiếp.",
+    "FORBIDDEN_SCOPE": "Key hoặc tài khoản này thiếu phạm vi quyền mà endpoint yêu cầu.",
+    "IDENTITY_POOL_EXHAUSTED": "Hiện không có danh tính nào khả dụng; kho danh tính đang phục hồi.",
+    "IDENTITY_LOGIN_REQUIRED": "Không có danh tính đã đăng nhập nào khả dụng cho request này.",
+    "INTERNAL": "Đã xảy ra lỗi nội bộ không mong muốn.",
+    "INVALID_PARAM": "Một hoặc nhiều tham số của request không hợp lệ.",
+    "INVALID_URL": "URL không được nhận diện là liên kết Douyin hoặc TikTok được hỗ trợ.",
+    "METHOD_NOT_ALLOWED": "Endpoint đó không chấp nhận HTTP method này.",
+    "NOT_CONFIGURED": "Chưa được cấu hình",
+    "NOT_FOUND": "Tài nguyên được yêu cầu không tồn tại.",
+    "QUEUE_FULL": "Hàng đợi đã đầy",
+    "RATE_LIMITED": "Quá nhiều request. Hãy chờ một lát rồi thử lại.",
+    "SETUP_ALREADY_DONE": "Instance này đã được thiết lập xong.",
+    "SETUP_TOKEN_INVALID": "Token thiết lập không hợp lệ hoặc đã hết hạn.",
+    "SIGNING_FAILED": "Ký request thất bại; thuật toán ký có thể đã lỗi thời.",
+    "UPSTREAM_UNREACHABLE": "Không thể kết nối tới nền tảng.",
+    "TASK_NOT_FOUND": "Không có tác vụ nào với id đó, hoặc kết quả của nó đã hết hạn.",
+    "UNAUTHENTICATED": "Hãy đăng nhập lại để tiếp tục.",
+    "UNSUPPORTED_CONTENT": "Loại nội dung đó chưa được hỗ trợ.",
+    "UNSUPPORTED_MEDIA_TYPE": "Body của request được gửi ở định dạng mà endpoint này không chấp nhận.",
+    "UPSTREAM_CHANGED": "Phản hồi của nền tảng không còn khớp với cấu trúc mong đợi.",
+    "UPSTREAM_RISK_CONTROL": "Nền tảng đã đánh dấu request là lưu lượng tự động."
+  },
+  "hint": {
+    "CANCELLED": "Hãy gửi lại nếu bạn vẫn cần kết quả.",
+    "CONTENT_PRIVATE": "Chỉ tác giả mới có thể công khai lại nội dung này.",
+    "MEDIA_WITHHELD": "Không danh tính nào lấy được media này, dù đã đăng nhập hay chưa, nên thử lại cũng không có tác dụng. Thông tin chi tiết của bài đăng vẫn khả dụng.",
+    "DOWNLOADER_UNAVAILABLE": "Trình tải xuống media đã được cấu hình nhưng không phản hồi, nên chưa có gì bị xoá và các tệp vẫn còn trên ổ đĩa. Hãy kiểm tra container downloader rồi thử lại - hoặc gửi media=false để xoá bản ghi và giữ lại các tệp.",
+    "TRANSCRIBER_UNAVAILABLE": "Dịch vụ chuyển giọng nói thành văn bản đã được cấu hình nhưng không phản hồi. Hãy kiểm tra container transcriber rồi thử lại.",
+    "ENDPOINT_CIRCUIT_OPEN": "Hãy chờ mạch được mở lại, hoặc dùng endpoint khác.",
+    "FORBIDDEN_SCOPE": "Hãy cấp phạm vi quyền cần thiết, hoặc dùng key đã có phạm vi quyền đó.",
+    "IDENTITY_POOL_EXHAUSTED": "Hãy kiểm tra kho danh tính: tạo thêm danh tính, hoặc chờ thời gian nghỉ kết thúc.",
+    "IDENTITY_LOGIN_REQUIRED": "Douyin chỉ trả về danh sách lượt thích của tác giả cho tài khoản đã đăng nhập, và từ trang thứ hai trở đi thì cả bài đăng của tác giả cũng vậy. Hãy nhập Cookie đã đăng nhập cho nền tảng đó tại /identities; nếu bạn đã nhập, Cookie đó đang nghỉ, bị loại khỏi vòng xoay, hoặc phiên đăng nhập đã hết hạn - details.cooling cho biết số danh tính đang nghỉ.",
+    "INTERNAL": "Hãy báo cáo sự cố kèm request id và kiểm tra Log của máy chủ.",
+    "INVALID_PARAM": "Hãy sửa các trường được đánh dấu rồi gửi lại.",
+    "INVALID_URL": "Hãy kiểm tra liên kết và dán lại. Thử lại cũng không có tác dụng.",
+    "METHOD_NOT_ALLOWED": "Hãy đối chiếu method với tài liệu API; thử lại cũng không có tác dụng.",
+    "NOT_CONFIGURED": "Instance này chưa thiết lập thành phần đó. Đây là cài đặt triển khai, không phải lỗi tạm thời, nên thử lại cũng không có tác dụng.",
+    "NOT_FOUND": "Nội dung không còn nữa, hoặc tác giả chưa công khai nó - ví dụ danh sách lượt thích. Đây không phải lỗi hệ thống.",
+    "QUEUE_FULL": "Lượng công việc đang chờ vượt quá mức instance này được cấu hình để chứa. Hệ thống đang chủ động giảm tải; hãy tăng sched.queue_max nếu instance chịu được, hoặc chờ hàng đợi được xử lý bớt.",
+    "RATE_LIMITED": "Hãy chờ hết khoảng thời gian giới hạn rồi thử lại.",
+    "SETUP_ALREADY_DONE": "Hãy đăng nhập.",
+    "SETUP_TOKEN_INVALID": "Hãy khởi động lại container api để in token mới ra Log.",
+    "SIGNING_FAILED": "Hãy kiểm tra khả năng kết nối tới browser-rpc trên trang Hệ thống rồi thử lại.",
+    "UPSTREAM_UNREACHABLE": "Mọi lần thử đều thất bại do lỗi mạng. Nếu máy chủ này không thể kết nối trực tiếp tới nền tảng - ví dụ truy cập TikTok từ Trung Quốc đại lục - danh tính cần một Proxy hoạt động: details.proxied cho biết danh tính này có Proxy hay không.",
+    "TASK_NOT_FOUND": "Hãy gửi lại request.",
+    "UNAUTHENTICATED": "Phiên đăng nhập của bạn có thể đã hết hạn. Hãy đăng nhập rồi thử lại.",
+    "UNSUPPORTED_CONTENT": "Không có gì để thử lại; loại này chưa được triển khai.",
+    "UNSUPPORTED_MEDIA_TYPE": "Hãy gửi body dưới dạng JSON với Content-Type là application/json.",
+    "UPSTREAM_CHANGED": "Đây là lỗi của dtk, không phải do cách bạn triển khai. Hãy báo cáo kèm request id.",
+    "UPSTREAM_RISK_CONTROL": "Danh tính đã được chuyển sang trạng thái nghỉ. Hãy thử lại sau hoặc thêm Proxy."
+  },
+  "generic": {
+    "network": "Không thể kết nối tới API. Hãy kiểm tra dịch vụ đang chạy và có thể truy cập được.",
+    "timeout": "Request đã hết thời gian chờ trước khi máy chủ phản hồi.",
+    "taskTimeout": "Tác vụ vẫn đang chạy và sẽ hoàn tất ở chế độ nền.",
+    "aborted": "Request đã bị huỷ.",
+    "malformed": "API trả về phản hồi mà bảng điều khiển không đọc được.",
+    "unknown": "Đã xảy ra sự cố."
+  },
+  "retry": {
+    "retryable": "Có thể thử lại",
+    "nonRetryable": "Không nên thử lại"
+  },
+  "boundary": {
+    "title": "Trang này đã gặp sự cố",
+    "description": "Bảng điều khiển gặp lỗi không mong muốn khi hiển thị. Tải lại trang thường sẽ khắc phục được.",
+    "action": "Tải lại bảng điều khiển",
+    "details": "Chi tiết lỗi"
+  },
+  "label": {
+    "requestId": "Request id",
+    "code": "Mã lỗi",
+    "reportHint": "Hãy kèm request id khi báo cáo sự cố này."
+  },
+  "loadFailed": {
+    "title": "Không thể tải dữ liệu này",
+    "description": "Request thất bại. Hãy thử lại, hoặc xem tình trạng các thành phần trên trang Hệ thống."
+  }
+}
