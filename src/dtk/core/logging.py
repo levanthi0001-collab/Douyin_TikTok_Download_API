@@ -75,8 +75,11 @@ QUIET_LOGGERS: Final[tuple[str, ...]] = ("httpx", "httpcore", "hpack")
 
 
 def configure(level: str = "info", json_output: bool = True) -> None:
+    # stderr, not stdout: a CLI command's stdout is its result (``--json`` is
+    # piped into jq and scripts), and a log line mixed into it breaks the parse.
+    # Container runtimes collect both streams, so the services lose nothing.
     logging.basicConfig(
-        format="%(message)s", stream=sys.stdout, level=getattr(logging, level.upper(), 20)
+        format="%(message)s", stream=sys.stderr, level=getattr(logging, level.upper(), 20)
     )
     for name in QUIET_LOGGERS:
         logging.getLogger(name).setLevel(logging.WARNING)

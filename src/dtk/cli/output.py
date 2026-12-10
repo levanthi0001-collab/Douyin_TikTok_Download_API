@@ -116,8 +116,28 @@ def usage(message: str) -> NoReturn:
 
 
 def print_json(payload: Any) -> None:
-    """Print a JSON document. Machine-readable output never gets a table."""
-    console.print(JSON(json.dumps(payload, ensure_ascii=False, default=str, indent=2)))
+    """Print a JSON document. Machine-readable output never gets a table.
+
+    Colour only on a terminal, and never wrapped: Rich folds lines at the console
+    width, which splits a long URL across a newline and leaves invalid JSON. When
+    stdout is a pipe or a file the document goes out exactly as ``json.dumps``
+    wrote it.
+    """
+    text = json.dumps(payload, ensure_ascii=False, default=str, indent=2)
+    if console.is_terminal:
+        console.print(JSON(text), soft_wrap=True)
+    else:
+        # JSON is UTF-8 by definition; a Windows pipe defaults to the ANSI code
+        # page, which cannot encode most non-Latin titles.
+        stream = console.file
+        buffer = getattr(stream, "buffer", None)
+        if buffer is not None:
+            stream.flush()
+            buffer.write((text + "\n").encode("utf-8"))
+            buffer.flush()
+        else:
+            stream.write(text + "\n")
+            stream.flush()
 
 
 def print_pairs(pairs: Iterable[tuple[str, Any]]) -> None:

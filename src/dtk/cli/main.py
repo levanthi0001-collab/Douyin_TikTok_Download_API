@@ -26,8 +26,10 @@ serve, worker, diagnose, and fetch for a single link.
 
 from __future__ import annotations
 
+import sys
 from typing import Annotated
 
+import structlog
 import typer
 
 from dtk import __version__
@@ -78,6 +80,11 @@ def main(
     ] = False,
 ) -> None:
     """Root callback; every command hangs off this."""
+    # Unconfigured structlog prints to stdout, which is where a command's result
+    # goes: a signing line in front of `fetch --json` leaves invalid JSON. Only
+    # the destination changes here; `serve` and `worker` configure logging fully
+    # once they start, and that replaces this.
+    structlog.configure(logger_factory=structlog.PrintLoggerFactory(sys.stderr))
 
 
 @app.command("migrate")

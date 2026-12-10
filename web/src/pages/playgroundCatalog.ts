@@ -124,11 +124,11 @@ export interface PlatformExample {
 
 export const EXAMPLES: Readonly<Record<Platform, PlatformExample>> = {
   douyin: {
-    postUrl: 'https://www.douyin.com/video/7126745726494821640',
+    postUrl: 'https://www.douyin.com/video/7675505205047348543',
     authorId: 'MS4wLjABAAAANXSltcLCzDGmdNFI2Q_QixVTr67NiYzjKOIP5s03CAE',
   },
   tiktok: {
-    postUrl: 'https://www.tiktok.com/@evil0ctal/video/7156033831819037994',
+    postUrl: 'https://www.tiktok.com/@owlcitymusic/video/7218694761253735723',
     authorId: 'MS4wLjABAAAAqB08cUbXaDWqbD6MCga2RbGTuhfO2EsHayBYx08NDrN7IE3jQuRDNNN6YwyfH6_6',
   },
 }
