@@ -28,6 +28,7 @@ from dtk.ops.backup import (
     RestoreReport,
     SecretKeyMismatch,
     create_backup,
+    default_backup_dir,
     list_backups,
     read_manifest,
     restore_backup,
@@ -43,8 +44,14 @@ def _megabytes(size_bytes: int) -> str:
 @app.command("create")
 def create(
     output_path: Annotated[
-        Path, typer.Option("--output", "-o", help="Archive path, or a directory to write into")
-    ] = DEFAULT_BACKUP_DIR,
+        Path | None,
+        typer.Option(
+            "--output",
+            "-o",
+            help="Archive path, or a directory to write into (default: $DTK_BACKUP_DIR)",
+            show_default=False,
+        ),
+    ] = None,
     include_identities: Annotated[
         bool,
         typer.Option(
@@ -54,11 +61,14 @@ def create(
     ] = False,
 ) -> None:
     """Write a backup archive."""
+    # Resolved here, not as the option default: DTK_BACKUP_DIR points at the
+    # writable volume in the container, where ./backups is read-only.
+    destination = output_path if output_path is not None else default_backup_dir()
 
     async def operation(ctx: runtime.Context) -> BackupInfo:
         return await create_backup(
             ctx.session,
-            output=output_path,
+            output=destination,
             secret_key=ctx.settings.secret_key,
             include_identities=include_identities,
         )
@@ -81,10 +91,15 @@ def create(
 @app.command("list")
 def list_archives(
     directory: Annotated[
-        Path, typer.Option("--dir", help="Directory to scan")
-    ] = DEFAULT_BACKUP_DIR,
+        Path | None,
+        typer.Option(
+            "--dir", help="Directory to scan (default: $DTK_BACKUP_DIR)", show_default=False
+        ),
+    ] = None,
 ) -> None:
     """List archives in a directory, newest first."""
+    if directory is None:
+        directory = default_backup_dir()
     infos = list_backups(directory)
     table = output.new_table("file", "created", "version", "rows", "identities", "size", "state")
     for info in infos:
