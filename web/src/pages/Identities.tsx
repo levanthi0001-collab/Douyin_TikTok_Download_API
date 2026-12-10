@@ -766,7 +766,7 @@ export default function Identities() {
       />
 
       <ImportDialog
-        key={importing.key}
+        key={`import-${importing.key}`}
         open={importing.open}
         preset={importing.preset}
         proxies={proxies.data ?? []}
@@ -783,7 +783,7 @@ export default function Identities() {
       />
 
       <BulkRotationDialog
-        key={scoping?.key ?? 0}
+        key={`scope-${scoping?.key ?? 0}`}
         targets={scoping?.rows ?? null}
         pool={pool.data}
         busy={scope.isPending}
